@@ -7,7 +7,7 @@
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="デジタルノート">
     <meta name="theme-color" content="#1e3a6e">
     <title>GoodNotes風デジタルノートアプリ</title>
@@ -46,7 +46,7 @@
         }
 
         .safe-top {
-            padding-top: max(32px, calc(env(safe-area-inset-top, 0px) + 6px));
+            padding-top: env(safe-area-inset-top, 0px);
         }
 
         .safe-bottom {
