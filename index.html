@@ -46,7 +46,7 @@
         }
 
         .safe-top {
-            padding-top: env(safe-area-inset-top, 0px);
+            padding-top: max(24px, calc(env(safe-area-inset-top, 0px) + 6px));
         }
 
         .safe-bottom {
@@ -4673,13 +4673,16 @@
             }
 
             if (!state.currentStroke) return;
-            state.currentStroke.points.push({ x: pos.x, y: pos.y, pressure: e.pressure || 0.5 });
+            const prevPt = state.currentStroke.points[state.currentStroke.points.length - 1];
+            const newPt = { x: pos.x, y: pos.y, pressure: e.pressure || 0.5 };
+            state.currentStroke.points.push(newPt);
 
-            mainCtx.clearRect(0, 0, mainCanvas.width, mainCanvas.height);
             if (state.currentTool === 'shape') {
+                mainCtx.clearRect(0, 0, mainCanvas.width, mainCanvas.height);
                 const start = state.currentStroke.points[0];
                 drawShapePreviewOnCanvas(mainCtx, state.currentShapeKind || 'rect', start, pos, state.currentColor, state.currentStroke.points);
             } else if (state.currentTool === 'sticky' || state.currentTool === 'textbox') {
+                mainCtx.clearRect(0, 0, mainCanvas.width, mainCanvas.height);
                 const start = state.currentStroke.points[0];
                 const x = Math.min(start.x, pos.x);
                 const y = Math.min(start.y, pos.y);
@@ -4701,7 +4704,14 @@
                 mainCtx.strokeRect(x, y, Math.max(8, w), Math.max(8, h));
                 mainCtx.restore();
             } else {
-                drawStroke(mainCtx, state.currentStroke);
+                // ペン描画中は直前の点から今の点までの1区間だけを描画（長時間書いても重くならない）
+                drawStroke(mainCtx, {
+                    id: state.currentStroke.id,
+                    tool: state.currentStroke.tool,
+                    color: state.currentStroke.color,
+                    size: state.currentStroke.size,
+                    points: [prevPt, newPt]
+                });
             }
         }
 
@@ -5597,7 +5607,7 @@
                 }
             }, { passive: true });
         })();
-        
+
         window.addEventListener('DOMContentLoaded', () => {
             setupTabletPWA();
             init();
