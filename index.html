@@ -1093,6 +1093,14 @@
 
         let pendingImportFile = null;
         let _rafRedrawId = null;
+        let _saveTimer = null;
+
+        function scheduleSaveToLocalStorage() {
+            clearTimeout(_saveTimer);
+            _saveTimer = setTimeout(() => {
+                saveToLocalStorage();
+            }, 600);
+        }
 
         const libraryView = document.getElementById('library-view');
         const editorView = document.getElementById('editor-view');
@@ -1936,9 +1944,18 @@
             if (!st || st.points.length === 0) return;
             const page = state.pages[state.currentPageIndex]; if (!page) return;
             if (!page.strokes) page.strokes = [];
+
+            // 1画ごとに全ストロークをJSONディープコピーしない（軽量な差分追加にする）
             pushHistorySnapshot(page);
             page.strokes.push(st);
-            touchCurrentPage(); redrawCommittedCanvas(); updateUI(); saveToLocalStorage();
+            touchCurrentPage();
+
+            // 全ストロークの再描画ではなく、今描いた1画だけを committedCanvas に追記する
+            drawStroke(committedCtx, st);
+
+            updateUI();
+            // 毎画の同期LocalStorage保存をやめ、書き終えて少し経ってから保存する
+            scheduleSaveToLocalStorage();
         }
 
         function drawEraserCursor(pos) {
