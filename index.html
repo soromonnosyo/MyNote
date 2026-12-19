@@ -783,13 +783,17 @@
                 <button type="button" data-size-preset="fit"
                     class="new-nb-size-btn px-3 py-2 rounded-xl border border-blue-500 bg-blue-50/50 text-blue-700 font-semibold text-left">画面フィット（デフォルト）</button>
                 <button type="button" data-size-preset="a4"
-                    class="new-nb-size-btn px-3 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold text-left">A4 縦</button>
+                    class="new-nb-size-btn px-3 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold text-left">A4
+                    縦</button>
                 <button type="button" data-size-preset="a4_landscape"
-                    class="new-nb-size-btn px-3 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold text-left">A4 横（ワイド）</button>
+                    class="new-nb-size-btn px-3 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold text-left">A4
+                    横（ワイド）</button>
                 <button type="button" data-size-preset="b5"
-                    class="new-nb-size-btn px-3 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold text-left">B5 ノート</button>
+                    class="new-nb-size-btn px-3 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold text-left">B5
+                    ノート</button>
                 <button type="button" data-size-preset="whiteboard"
-                    class="new-nb-size-btn col-span-2 px-3 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold text-left">ホワイトボード (∞)</button>
+                    class="new-nb-size-btn col-span-2 px-3 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold text-left">ホワイトボード
+                    (∞)</button>
             </div>
             <label class="block text-xs font-bold text-slate-600 mb-1.5">用紙テンプレート</label>
             <div class="grid grid-cols-3 gap-2 mb-5 text-xs">
@@ -817,7 +821,8 @@
         class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-50 transition-opacity duration-200">
         <div id="page-list-drawer"
             class="bg-white shadow-2xl w-72 sm:w-80 md:w-96 h-full flex flex-col overflow-hidden border-r border-slate-200 transform -translate-x-full transition-transform duration-250 ease-out">
-            <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2 bg-slate-50/80 shrink-0">
+            <div
+                class="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2 bg-slate-50/80 shrink-0">
                 <div class="flex items-center space-x-2 min-w-0">
                     <i class="fa-solid fa-table-columns text-blue-600"></i>
                     <h3 class="font-bold text-sm text-slate-800 truncate">ノートの全貌</h3>
@@ -853,13 +858,16 @@
                 <button type="button" data-size-preset="fit"
                     class="size-preset-option px-3 py-2 rounded-xl border border-slate-200 font-semibold text-left">画面フィット（枠全体）</button>
                 <button type="button" data-size-preset="a4"
-                    class="size-preset-option px-3 py-2 rounded-xl border border-slate-200 font-semibold text-left">A4 縦</button>
+                    class="size-preset-option px-3 py-2 rounded-xl border border-slate-200 font-semibold text-left">A4
+                    縦</button>
                 <button type="button" data-size-preset="a4_landscape"
-                    class="size-preset-option px-3 py-2 rounded-xl border border-slate-200 font-semibold text-left">A4 横</button>
+                    class="size-preset-option px-3 py-2 rounded-xl border border-slate-200 font-semibold text-left">A4
+                    横</button>
                 <button type="button" data-size-preset="b5"
                     class="size-preset-option px-3 py-2 rounded-xl border border-slate-200 font-semibold text-left">B5</button>
                 <button type="button" data-size-preset="whiteboard"
-                    class="size-preset-option col-span-2 px-3 py-2 rounded-xl border border-slate-200 font-semibold text-left">ホワイトボード (∞)</button>
+                    class="size-preset-option col-span-2 px-3 py-2 rounded-xl border border-slate-200 font-semibold text-left">ホワイトボード
+                    (∞)</button>
             </div>
             <label class="block text-xs font-bold text-slate-600 mb-1.5">用紙パターン</label>
             <div class="grid grid-cols-3 gap-2 text-xs">
@@ -957,7 +965,8 @@
                 <div class="border-t border-slate-200 pt-2">
                     <div class="font-bold text-slate-800 mb-0.5"><i
                             class="fa-brands fa-android mr-1.5 text-emerald-600"></i>Android タブレット（Chrome）の場合</div>
-                    <div class="text-slate-600">右上のメニュー ⋮ →「<strong>アプリをインストール</strong>」または「<strong>ホーム画面に追加</strong>」を選択</div>
+                    <div class="text-slate-600">右上のメニュー ⋮
+                        →「<strong>アプリをインストール</strong>」または「<strong>ホーム画面に追加</strong>」を選択</div>
                 </div>
             </div>
             <button type="button" id="btn-ok-install-modal"
@@ -1783,34 +1792,40 @@
         function handlePointerDown(e) {
             if (e.cancelable) e.preventDefault();
 
-            // Apple Pencilが触れたときは、残留したtouchポインターや手のひらで途中の画が潰れないよう優先する
+            const penGroupTools = ['fountain', 'pencil', 'highlighter', 'tape'];
+            const isPenGroupClosed = penGroupTools.includes(state.currentTool) && !state.penDrawerOpen;
+            const isTouchWithPencilOnly = (state.pencilOnly && e.pointerType === 'touch');
+
+            // ペン描画中は、手のひら(touch)の追加イベントを完全に無視する
+            if (state.isDrawing && e.pointerType === 'touch') {
+                return;
+            }
+
+            // Apple Pencilが触れたときは、残留したtouchポインターやパン状態をリセットして最優先で描画開始する
             if (state.pencilOnly && e.pointerType === 'pen') {
                 state.activePointers.clear();
                 state.lastPanPoint = null;
+                state.lastPinchDist = null;
+                state.lastPinchCenter = null;
             }
+
             state.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
 
-            // ペン描画中はtouchの誤検知でキャンセルしない（2本指ピンチはtouch同士のみ）
-            if (state.activePointers.size >= 2 && !(state.pencilOnly && e.pointerType === 'pen')) {
+            // 2本指ピンチはtouch同士のときだけ有効にする
+            if (state.activePointers.size >= 2) {
                 const types = Array.from(state.activePointers.values()).map(p => p.type);
-                if (types.includes('pen') && state.isDrawing) {
+                if (types.includes('pen') || state.isDrawing) {
                     return;
                 }
-                state.isDrawing = false;
-                state.drawingPointerId = null;
-                mainCtx.clearRect(0, 0, mainCanvas.width, mainCanvas.height);
+                state.lastPanPoint = null;
                 const pts = Array.from(state.activePointers.values());
                 state.lastPinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
                 state.lastPinchCenter = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
                 return;
             }
 
-            const penGroupTools = ['fountain', 'pencil', 'highlighter', 'tape'];
-            const isPenGroupClosed = penGroupTools.includes(state.currentTool) && !state.penDrawerOpen;
-            const isTouchWithPencilOnly = (state.pencilOnly && e.pointerType === 'touch');
-
             if (state.readOnlyMode || state.currentTool === 'hand' || state.currentTool === 'image' || isPenGroupClosed || isTouchWithPencilOnly) {
-                state.lastPanPoint = { x: e.clientX, y: e.clientY };
+                state.lastPanPoint = { x: e.clientX, y: e.clientY, pointerId: e.pointerId };
                 return;
             }
 
@@ -1848,11 +1863,38 @@
         }
 
         function handlePointerMove(e) {
+            // 描画中のポインターであれば、常に最優先で描画処理を行う（touchやパン処理に邪魔されないようにする）
+            if (state.isDrawing && e.pointerId === state.drawingPointerId) {
+                if (e.cancelable) e.preventDefault();
+                state.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
+                const pos = getPaperCoordinates(e.clientX, e.clientY);
+
+                if (state.currentTool === 'eraser') {
+                    if (state.lastEraserPos) {
+                        const dist = Math.hypot(pos.x - state.lastEraserPos.x, pos.y - state.lastEraserPos.y);
+                        const step = Math.max(4, (state.currentSize + 4) * 0.6);
+                        const steps = Math.max(1, Math.min(8, Math.ceil(dist / step)));
+                        for (let s = 1; s <= steps; s++) {
+                            const t = s / steps;
+                            eraseAtPoint({ x: state.lastEraserPos.x + (pos.x - state.lastEraserPos.x) * t, y: state.lastEraserPos.y + (pos.y - state.lastEraserPos.y) * t }, true);
+                        }
+                    } else { eraseAtPoint(pos, true); }
+                    state.lastEraserPos = pos; drawEraserCursor(pos); return;
+                }
+
+                if (!state.currentStroke) return;
+                const prevPt = state.currentStroke.points[state.currentStroke.points.length - 1];
+                const newPt = { x: pos.x, y: pos.y, pressure: e.pressure || 0.5 };
+                state.currentStroke.points.push(newPt);
+                drawStroke(mainCtx, { id: state.currentStroke.id, tool: state.currentStroke.tool, color: state.currentStroke.color, size: state.currentStroke.size, points: [prevPt, newPt] });
+                return;
+            }
+
+            if (state.isDrawing) return;
             if (!state.activePointers.has(e.pointerId)) return;
-            if (state.isDrawing && e.cancelable) e.preventDefault();
             state.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY, type: e.pointerType });
 
-            if (state.activePointers.size >= 2 && !(state.pencilOnly && state.isDrawing && e.pointerType === 'pen')) {
+            if (state.activePointers.size >= 2) {
                 const pts = Array.from(state.activePointers.values());
                 const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
                 const center = { x: (pts[0].x + pts[1].x) / 2, y: (pts[0].y + pts[1].y) / 2 };
@@ -1866,36 +1908,13 @@
                 state.lastPinchDist = dist; state.lastPinchCenter = center; return;
             }
 
-            if (state.lastPanPoint) {
+            if (state.lastPanPoint && state.lastPanPoint.pointerId === e.pointerId) {
                 state.panX += e.clientX - state.lastPanPoint.x;
                 state.panY += e.clientY - state.lastPanPoint.y;
-                state.lastPanPoint = { x: e.clientX, y: e.clientY };
-                applyTransform(); return;
+                state.lastPanPoint = { x: e.clientX, y: e.clientY, pointerId: e.pointerId };
+                applyTransform();
             }
-
-            if (!state.isDrawing || (state.drawingPointerId !== null && e.pointerId !== state.drawingPointerId)) return;
-            const pos = getPaperCoordinates(e.clientX, e.clientY);
-
-            if (state.currentTool === 'eraser') {
-                if (state.lastEraserPos) {
-                    const dist = Math.hypot(pos.x - state.lastEraserPos.x, pos.y - state.lastEraserPos.y);
-                    const step = Math.max(4, (state.currentSize + 4) * 0.6);
-                    const steps = Math.max(1, Math.min(8, Math.ceil(dist / step)));
-                    for (let s = 1; s <= steps; s++) {
-                        const t = s / steps;
-                        eraseAtPoint({ x: state.lastEraserPos.x + (pos.x - state.lastEraserPos.x) * t, y: state.lastEraserPos.y + (pos.y - state.lastEraserPos.y) * t }, true);
-                    }
-                } else { eraseAtPoint(pos, true); }
-                state.lastEraserPos = pos; drawEraserCursor(pos); return;
-            }
-
-            if (!state.currentStroke) return;
-            const prevPt = state.currentStroke.points[state.currentStroke.points.length - 1];
-            const newPt = { x: pos.x, y: pos.y, pressure: e.pressure || 0.5 };
-            state.currentStroke.points.push(newPt);
-            drawStroke(mainCtx, { id: state.currentStroke.id, tool: state.currentStroke.tool, color: state.currentStroke.color, size: state.currentStroke.size, points: [prevPt, newPt] });
         }
-
         function handlePointerUp(e) {
             state.activePointers.delete(e.pointerId);
             if (state.activePointers.size < 2) { state.lastPinchDist = null; state.lastPinchCenter = null; }
