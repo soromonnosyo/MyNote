@@ -1837,12 +1837,8 @@
                 return;
             }
 
-            // 描画中のポインターを確実に捕捉し、ブラウザの横取り(pointercancel)を防ぐ
-            try {
-                if (workspace && workspace.setPointerCapture) {
-                    workspace.setPointerCapture(e.pointerId);
-                }
-            } catch (_) { }
+            // setPointerCapture は iPad Safari で連続ペン入力時に次の pointerdown が
+            // 数百msブロックされる原因になるため使用しない
 
             const pos = getPaperCoordinates(e.clientX, e.clientY);
             const page = state.pages[state.currentPageIndex];
@@ -1930,6 +1926,7 @@
             // 現在描画中のポインター以外の終了イベント（前の画の遅延cancel等）では絶対に描画を終わらせない
             if (!state.isDrawing || (state.drawingPointerId !== null && e.pointerId !== state.drawingPointerId)) return;
             state.isDrawing = false;
+            state.activePointers.clear();
             state.drawingPointerId = null;
 
             if (state.currentTool === 'eraser') {
