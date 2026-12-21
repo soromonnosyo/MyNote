@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -11,7 +12,9 @@
     <!-- Google Fonts (Inter & Noto Sans JP) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap"
+        rel="stylesheet">
     <!-- PDF.js (PDF読み込み用) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <style>
@@ -21,7 +24,8 @@
             box-sizing: border-box;
         }
 
-        html, body {
+        html,
+        body {
             width: 100%;
             height: 100%;
             height: 100dvh;
@@ -39,6 +43,7 @@
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
+
         .no-scrollbar {
             -ms-overflow-style: none;
             scrollbar-width: none;
@@ -54,11 +59,13 @@
         .paper-blank {
             background-color: #ffffff;
         }
+
         .paper-lined {
             background-color: #ffffff;
             background-image: linear-gradient(to bottom, transparent 31px, #cbd5e1 32px);
             background-size: 100% 32px;
         }
+
         .paper-grid {
             background-color: #ffffff;
             background-image:
@@ -66,11 +73,13 @@
                 linear-gradient(to bottom, rgba(148, 163, 184, 0.25) 1px, transparent 1px);
             background-size: 24px 24px;
         }
+
         .paper-dotted {
             background-color: #ffffff;
             background-image: radial-gradient(rgba(100, 116, 139, 0.35) 1px, transparent 1px);
             background-size: 20px 20px;
         }
+
         #paper-sheet.paper-dark {
             background-color: #1e293b;
             background-image:
@@ -94,6 +103,7 @@
         .rainbow-ring-btn {
             background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red);
         }
+
         /* カスタムレンジスライダー（ダークポップオーバー用） */
         .gn-slider {
             -webkit-appearance: none;
@@ -103,6 +113,7 @@
             background: rgba(255, 255, 255, 0.18);
             outline: none;
         }
+
         .gn-slider::-webkit-slider-thumb {
             -webkit-appearance: none;
             appearance: none;
@@ -115,12 +126,14 @@
         }
     </style>
 </head>
+
 <body class="bg-slate-200 text-slate-800">
     <!-- ===================================================================== -->
     <!-- 1. 書類ライブラリ画面（フォルダ＆ノート一覧） -->
     <!-- ===================================================================== -->
     <div id="library-view" class="flex flex-col h-full w-full bg-slate-100">
-        <header class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-2xs">
+        <header
+            class="bg-white border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0 shadow-2xs">
             <div class="flex items-center space-x-2.5">
                 <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm">
                     <i class="fa-solid fa-book-open text-base"></i>
@@ -132,16 +145,19 @@
             </div>
 
             <div class="flex items-center space-x-2">
-                <button id="btn-new-folder" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm flex items-center space-x-1.5 transition">
+                <button id="btn-new-folder"
+                    class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm flex items-center space-x-1.5 transition">
                     <i class="fa-solid fa-folder-plus text-amber-500"></i>
                     <span>新規フォルダ</span>
                 </button>
-                <label class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm flex items-center space-x-1.5 shadow-xs cursor-pointer transition">
+                <label
+                    class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm flex items-center space-x-1.5 shadow-xs cursor-pointer transition">
                     <i class="fa-solid fa-file-import"></i>
                     <span>PDF / 画像読込</span>
                     <input type="file" id="import-file-library" accept="application/pdf,image/*" class="hidden">
                 </label>
-                <button id="btn-new-notebook" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm flex items-center space-x-1.5 shadow-sm transition">
+                <button id="btn-new-notebook"
+                    class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm flex items-center space-x-1.5 shadow-sm transition">
                     <i class="fa-solid fa-plus"></i>
                     <span>新規ノート</span>
                 </button>
@@ -149,13 +165,15 @@
         </header>
 
         <!-- パンくずリスト（階層ナビゲーション） -->
-        <nav id="library-breadcrumbs" class="bg-slate-50 border-b border-slate-200/80 px-4 sm:px-6 py-2 flex items-center space-x-1.5 text-xs sm:text-sm text-slate-600 overflow-x-auto no-scrollbar">
+        <nav id="library-breadcrumbs"
+            class="bg-slate-50 border-b border-slate-200/80 px-4 sm:px-6 py-2 flex items-center space-x-1.5 text-xs sm:text-sm text-slate-600 overflow-x-auto no-scrollbar">
             <!-- JSで動的生成 -->
         </nav>
 
         <!-- フォルダ＆ノート一覧グリッド -->
         <main class="flex-1 overflow-y-auto p-4 sm:p-6">
-            <div id="library-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-5 max-w-7xl mx-auto">
+            <div id="library-grid"
+                class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-5 max-w-7xl mx-auto">
                 <!-- JSで動的生成 -->
             </div>
         </main>
@@ -166,9 +184,12 @@
     <!-- ===================================================================== -->
     <div id="editor-view" class="hidden flex-col h-full w-full">
         <!-- トップバー（書類一覧へ戻る・タイトル・ページ送り・よく使う星・投げ縄/選択補助） -->
-        <header class="bg-[#1e3a6e] text-white px-2.5 sm:px-4 py-1.5 flex items-center justify-between gap-2 z-40 shrink-0">
+        <header
+            class="bg-[#1e3a6e] text-white px-2.5 sm:px-4 py-1.5 flex items-center justify-between gap-2 z-40 shrink-0">
             <div class="flex items-center space-x-2 min-w-0">
-                <button id="btn-back-library" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-medium flex items-center space-x-1 shrink-0 transition" title="書類一覧へ戻る">
+                <button id="btn-back-library"
+                    class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-medium flex items-center space-x-1 shrink-0 transition"
+                    title="書類一覧へ戻る">
                     <i class="fa-solid fa-house text-xs"></i>
                     <span class="hidden sm:inline">書類</span>
                 </button>
@@ -176,28 +197,37 @@
                     <button id="btn-favorite-badge" class="hidden text-amber-300 text-xs shrink-0" title="よく使う項目に登録済み">
                         <i class="fa-solid fa-star"></i>
                     </button>
-                    <input type="text" id="note-title" value="無題のノート" class="font-semibold text-xs sm:text-sm text-white bg-transparent hover:bg-white/10 focus:bg-white/15 px-2 py-0.5 rounded-md outline-hidden truncate max-w-[140px] sm:max-w-[240px] transition">
+                    <input type="text" id="note-title" value="無題のノート"
+                        class="font-semibold text-xs sm:text-sm text-white bg-transparent hover:bg-white/10 focus:bg-white/15 px-2 py-0.5 rounded-md outline-hidden truncate max-w-[140px] sm:max-w-[240px] transition">
                 </div>
             </div>
 
             <!-- 中央: ページ送りインジケーター -->
             <div class="flex items-center space-x-1 bg-white/10 px-1.5 py-0.5 rounded-lg shrink-0 text-xs">
-                <button id="btn-prev-page" class="w-6 h-6 rounded hover:bg-white/15 text-white/90 disabled:opacity-30 flex items-center justify-center transition" title="前のページ">
+                <button id="btn-prev-page"
+                    class="w-6 h-6 rounded hover:bg-white/15 text-white/90 disabled:opacity-30 flex items-center justify-center transition"
+                    title="前のページ">
                     <i class="fa-solid fa-chevron-left text-[10px]"></i>
                 </button>
                 <span id="page-indicator" class="px-1.5 font-semibold text-white/95">1 / 1</span>
-                <button id="btn-next-page" class="w-6 h-6 rounded hover:bg-white/15 text-white/90 disabled:opacity-30 flex items-center justify-center transition" title="次のページ">
+                <button id="btn-next-page"
+                    class="w-6 h-6 rounded hover:bg-white/15 text-white/90 disabled:opacity-30 flex items-center justify-center transition"
+                    title="次のページ">
                     <i class="fa-solid fa-chevron-right text-[10px]"></i>
                 </button>
             </div>
 
             <!-- 右: 投げ縄・要素選択（補助） -->
             <div class="flex items-center space-x-1 shrink-0">
-                <button data-tool="lasso" class="tool-btn px-2 py-1 rounded-lg text-white/85 hover:bg-white/15 text-xs font-medium flex items-center space-x-1 transition" title="投げ縄ツール">
+                <button data-tool="lasso"
+                    class="tool-btn px-2 py-1 rounded-lg text-white/85 hover:bg-white/15 text-xs font-medium flex items-center space-x-1 transition"
+                    title="投げ縄ツール">
                     <i class="fa-solid fa-object-group"></i>
                     <span class="hidden md:inline">投げ縄</span>
                 </button>
-                <button data-tool="image" class="tool-btn active px-2 py-1 rounded-lg text-white/85 hover:bg-white/15 text-xs font-medium flex items-center space-x-1 transition" title="要素選択・移動ツール">
+                <button data-tool="image"
+                    class="tool-btn active px-2 py-1 rounded-lg text-white/85 hover:bg-white/15 text-xs font-medium flex items-center space-x-1 transition"
+                    title="要素選択・移動ツール">
                     <i class="fa-solid fa-arrow-pointer"></i>
                     <span class="hidden md:inline">選択</span>
                 </button>
@@ -205,15 +235,20 @@
         </header>
 
         <!-- 上段メインツールバー（ご指定の並び順：左から配置） -->
-        <div class="bg-[#274985] text-white px-2 sm:px-4 py-1.5 flex items-center justify-between gap-1.5 overflow-x-auto no-scrollbar z-40 shadow-sm shrink-0">
+        <div
+            class="bg-[#274985] text-white px-2 sm:px-4 py-1.5 flex items-center justify-between gap-1.5 overflow-x-auto no-scrollbar z-40 shadow-sm shrink-0">
             <div class="flex items-center space-x-1 sm:space-x-2 mx-auto shrink-0">
                 <!-- 1. 頁全体を見る -->
-                <button id="btn-page-list" class="w-9 h-9 rounded-xl text-white/90 hover:bg-white/15 flex items-center justify-center transition" title="頁全体を見る">
+                <button id="btn-page-list"
+                    class="w-9 h-9 rounded-xl text-white/90 hover:bg-white/15 flex items-center justify-center transition"
+                    title="頁全体を見る">
                     <i class="fa-solid fa-table-columns text-base"></i>
                 </button>
 
                 <!-- 2. 読み出しのみ（書き込みできない） -->
-                <button id="btn-readonly-mode" class="w-9 h-9 rounded-xl text-white/90 hover:bg-white/15 flex items-center justify-center transition" title="読み出しのみ（書き込みロック切替）">
+                <button id="btn-readonly-mode"
+                    class="w-9 h-9 rounded-xl text-white/90 hover:bg-white/15 flex items-center justify-center transition"
+                    title="読み出しのみ（書き込みロック切替）">
                     <i id="icon-readonly-mode" class="fa-solid fa-book-open-reader text-base"></i>
                 </button>
 
@@ -221,27 +256,38 @@
                 <div class="w-px h-6 bg-white/25 mx-1"></div>
 
                 <!-- 3. ペンのロゴ（万年筆・鉛筆・マーカー・暗記テープ） -->
-                <button id="btn-main-pen-group" class="tool-btn w-9 h-9 rounded-xl text-white/90 hover:bg-white/15 flex items-center justify-center transition relative" title="筆記用具（万年筆・鉛筆・マーカー・暗記テープ）">
+                <button id="btn-main-pen-group"
+                    class="tool-btn w-9 h-9 rounded-xl text-white/90 hover:bg-white/15 flex items-center justify-center transition relative"
+                    title="筆記用具（万年筆・鉛筆・マーカー・暗記テープ）">
                     <i id="main-pen-group-icon" class="fa-solid fa-pen-fancy text-base"></i>
                 </button>
 
                 <!-- 4. 消しゴム -->
-                <button data-tool="eraser" class="tool-btn w-9 h-9 rounded-xl text-white/90 hover:bg-white/15 flex items-center justify-center transition" title="消しゴム">
+                <button data-tool="eraser"
+                    class="tool-btn w-9 h-9 rounded-xl text-white/90 hover:bg-white/15 flex items-center justify-center transition"
+                    title="消しゴム">
                     <i class="fa-solid fa-eraser text-base"></i>
                 </button>
 
                 <!-- 5. シェイプ（独立ツール） -->
-                <button data-tool="shape" class="tool-btn w-9 h-9 rounded-xl text-white/90 hover:bg-white/15 flex items-center justify-center transition" title="シェイプ（図形）">
+                <button data-tool="shape"
+                    class="tool-btn w-9 h-9 rounded-xl text-white/90 hover:bg-white/15 flex items-center justify-center transition"
+                    title="シェイプ（図形）">
                     <i class="fa-solid fa-shapes text-base"></i>
                 </button>
 
                 <!-- 6. テキストボックス -->
-                <button data-tool="textbox" class="tool-btn w-9 h-9 rounded-xl text-white/90 hover:bg-white/15 flex items-center justify-center transition" title="テキストボックス">
-                    <span class="w-5 h-5 border border-current rounded-xs flex items-center justify-center text-xs font-serif font-bold leading-none">T</span>
+                <button data-tool="textbox"
+                    class="tool-btn w-9 h-9 rounded-xl text-white/90 hover:bg-white/15 flex items-center justify-center transition"
+                    title="テキストボックス">
+                    <span
+                        class="w-5 h-5 border border-current rounded-xs flex items-center justify-center text-xs font-serif font-bold leading-none">T</span>
                 </button>
 
                 <!-- 7. 付箋（しおり） -->
-                <button data-tool="sticky" class="tool-btn w-9 h-9 rounded-xl text-white/90 hover:bg-white/15 flex items-center justify-center transition" title="付箋">
+                <button data-tool="sticky"
+                    class="tool-btn w-9 h-9 rounded-xl text-white/90 hover:bg-white/15 flex items-center justify-center transition"
+                    title="付箋">
                     <i class="fa-regular fa-note-sticky text-base"></i>
                 </button>
 
@@ -249,24 +295,32 @@
                 <div class="w-px h-6 bg-white/25 mx-1"></div>
 
                 <!-- 7. 共有と書き出し -->
-                <button id="btn-export" class="w-9 h-9 rounded-xl text-white/90 hover:bg-white/15 flex items-center justify-center transition" title="共有と書き出し">
+                <button id="btn-export"
+                    class="w-9 h-9 rounded-xl text-white/90 hover:bg-white/15 flex items-center justify-center transition"
+                    title="共有と書き出し">
                     <i class="fa-solid fa-arrow-up-from-bracket text-base"></i>
                 </button>
 
                 <!-- 8. 詳細（ページを消去、よく使う項目に追加など） -->
-                <button id="btn-more-menu" class="w-9 h-9 rounded-xl text-white/90 hover:bg-white/15 flex items-center justify-center transition" title="詳細（ページを消去、よく使う項目に追加など）">
-                    <i class="fa-solid fa-ellipsis text-base border border-white/50 rounded-full w-6 h-6 flex items-center justify-center text-xs"></i>
+                <button id="btn-more-menu"
+                    class="w-9 h-9 rounded-xl text-white/90 hover:bg-white/15 flex items-center justify-center transition"
+                    title="詳細（ページを消去、よく使う項目に追加など）">
+                    <i
+                        class="fa-solid fa-ellipsis text-base border border-white/50 rounded-full w-6 h-6 flex items-center justify-center text-xs"></i>
                 </button>
             </div>
         </div>
 
         <!-- 詳細メニューポップオーバー（•••） -->
-        <div id="more-menu-popover" class="hidden fixed top-24 right-3 sm:right-6 bg-white border border-slate-200 rounded-2xl shadow-2xl py-2 w-64 z-50 text-slate-800 text-xs font-medium">
-            <button type="button" id="menu-add-page" class="w-full px-4 py-2.5 text-left hover:bg-slate-50 flex items-center space-x-2.5">
+        <div id="more-menu-popover"
+            class="hidden fixed top-24 right-3 sm:right-6 bg-white border border-slate-200 rounded-2xl shadow-2xl py-2 w-64 z-50 text-slate-800 text-xs font-medium">
+            <button type="button" id="menu-add-page"
+                class="w-full px-4 py-2.5 text-left hover:bg-slate-50 flex items-center space-x-2.5">
                 <i class="fa-solid fa-file-circle-plus text-blue-600 w-4"></i>
                 <span>新しいページを追加</span>
             </button>
-            <button type="button" id="menu-template-size" class="w-full px-4 py-2.5 text-left hover:bg-slate-50 flex items-center space-x-2.5">
+            <button type="button" id="menu-template-size"
+                class="w-full px-4 py-2.5 text-left hover:bg-slate-50 flex items-center space-x-2.5">
                 <i class="fa-solid fa-table-cells text-slate-600 w-4"></i>
                 <span>用紙サイズ・テンプレート変更</span>
             </button>
@@ -276,57 +330,73 @@
                 <input type="file" id="import-file-editor" accept="application/pdf,image/*" class="hidden">
             </label>
             <div class="my-1 border-t border-slate-100"></div>
-            <button type="button" id="menu-toggle-favorite" class="w-full px-4 py-2.5 text-left hover:bg-slate-50 flex items-center justify-between">
+            <button type="button" id="menu-toggle-favorite"
+                class="w-full px-4 py-2.5 text-left hover:bg-slate-50 flex items-center justify-between">
                 <span class="flex items-center space-x-2.5">
                     <i id="menu-fav-icon" class="fa-regular fa-star text-amber-500 w-4"></i>
                     <span id="menu-fav-label">よく使う項目に追加</span>
                 </span>
             </button>
-            <button type="button" id="menu-toggle-all-tapes" class="w-full px-4 py-2.5 text-left hover:bg-slate-50 flex items-center justify-between">
+            <button type="button" id="menu-toggle-all-tapes"
+                class="w-full px-4 py-2.5 text-left hover:bg-slate-50 flex items-center justify-between">
                 <span class="flex items-center space-x-2.5">
                     <i id="icon-all-tapes" class="fa-solid fa-eye-slash text-amber-600 w-4"></i>
                     <span>暗記テープを一括めくり</span>
                 </span>
             </button>
-            <button type="button" id="menu-pencil-only" class="w-full px-4 py-2.5 text-left hover:bg-slate-50 flex items-center justify-between">
+            <button type="button" id="menu-pencil-only"
+                class="w-full px-4 py-2.5 text-left hover:bg-slate-50 flex items-center justify-between">
                 <span class="flex items-center space-x-2.5">
                     <i class="fa-solid fa-pen-nib text-blue-500 w-4"></i>
                     <span>Apple Pencil専用モード</span>
                 </span>
-                <span id="pencil-only-status" class="font-bold text-[11px] px-1.5 py-0.5 rounded bg-blue-100 text-blue-700">ON</span>
+                <span id="pencil-only-status"
+                    class="font-bold text-[11px] px-1.5 py-0.5 rounded bg-blue-100 text-blue-700">ON</span>
             </button>
             <div class="my-1 border-t border-slate-100"></div>
-            <button type="button" id="menu-clear-page" class="w-full px-4 py-2.5 text-left hover:bg-red-50 text-red-600 flex items-center space-x-2.5">
+            <button type="button" id="menu-clear-page"
+                class="w-full px-4 py-2.5 text-left hover:bg-red-50 text-red-600 flex items-center space-x-2.5">
                 <i class="fa-solid fa-eraser w-4"></i>
                 <span>ページの内容をクリア</span>
             </button>
-            <button type="button" id="menu-delete-current-page" class="w-full px-4 py-2.5 text-left hover:bg-red-50 text-red-600 flex items-center space-x-2.5">
+            <button type="button" id="menu-delete-current-page"
+                class="w-full px-4 py-2.5 text-left hover:bg-red-50 text-red-600 flex items-center space-x-2.5">
                 <i class="fa-solid fa-trash-can w-4"></i>
                 <span>このページを消去</span>
             </button>
         </div>
 
         <!-- GoodNotes風ダークテーマ カラーバリューポップオーバー（ペン・図形・付箋共通） -->
-        <div id="color-value-popover" style="background-color: rgba(28, 28, 30, 0.97);" class="hidden fixed top-36 left-1/2 -translate-x-1/2 backdrop-blur-xl border border-white/15 rounded-[28px] shadow-[0_24px_60px_rgba(0,0,0,0.65)] p-4 w-[320px] sm:w-[336px] z-50 text-white">
+        <div id="color-value-popover" style="background-color: rgba(28, 28, 30, 0.97);"
+            class="hidden fixed top-36 left-1/2 -translate-x-1/2 backdrop-blur-xl border border-white/15 rounded-[28px] shadow-[0_24px_60px_rgba(0,0,0,0.65)] p-4 w-[320px] sm:w-[336px] z-50 text-white">
             <!-- 上部三角インジケーター -->
-            <div class="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-[#1c1c1e] border-l border-t border-white/15 rotate-45"></div>
+            <div
+                class="absolute -top-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-[#1c1c1e] border-l border-t border-white/15 rotate-45">
+            </div>
 
             <!-- ヘッダー -->
             <div class="flex items-center justify-between mb-3.5 relative z-10">
-                <button type="button" id="btn-close-color-popover" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white/90 flex items-center justify-center transition" title="閉じる">
+                <button type="button" id="btn-close-color-popover"
+                    class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white/90 flex items-center justify-center transition"
+                    title="閉じる">
                     <i class="fa-solid fa-sliders text-sm"></i>
                 </button>
                 <span id="color-popover-title" class="text-[15px] font-bold tracking-wide text-white">鉛筆のカラー</span>
-                <button type="button" id="btn-color-popover-eyedropper" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white/90 flex items-center justify-center transition" title="スポイト / 編集">
+                <button type="button" id="btn-color-popover-eyedropper"
+                    class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white/90 flex items-center justify-center transition"
+                    title="スポイト / 編集">
                     <i class="fa-solid fa-eye-dropper text-sm"></i>
                 </button>
             </div>
 
             <!-- 3タブセグメント（プリセット / カスタム / 履歴） -->
             <div class="bg-[#2c2c2e] p-1 rounded-full grid grid-cols-3 gap-1 mb-4 text-xs font-semibold">
-                <button type="button" data-color-tab="preset" class="color-popover-tab py-1.5 rounded-full bg-[#636366] text-white transition">プリセット</button>
-                <button type="button" data-color-tab="custom" class="color-popover-tab py-1.5 rounded-full text-white/70 hover:text-white transition">カスタム</button>
-                <button type="button" data-color-tab="history" class="color-popover-tab py-1.5 rounded-full text-white/70 hover:text-white transition">履歴</button>
+                <button type="button" data-color-tab="preset"
+                    class="color-popover-tab py-1.5 rounded-full bg-[#636366] text-white transition">プリセット</button>
+                <button type="button" data-color-tab="custom"
+                    class="color-popover-tab py-1.5 rounded-full text-white/70 hover:text-white transition">カスタム</button>
+                <button type="button" data-color-tab="history"
+                    class="color-popover-tab py-1.5 rounded-full text-white/70 hover:text-white transition">履歴</button>
             </div>
 
             <!-- タブ1: プリセット（丸形スウォッチグリッド） -->
@@ -338,25 +408,35 @@
 
             <!-- タブ2: カスタム（GoodNotes風カラーマトリクス＋HEX＋レインボーリング） -->
             <div id="color-tab-custom" class="hidden space-y-3.5">
-                <div id="color-matrix-grid" class="grid grid-cols-13 rounded-xl overflow-hidden shadow-inner border border-white/10" style="grid-template-columns: repeat(13, minmax(0, 1fr));">
+                <div id="color-matrix-grid"
+                    class="grid grid-cols-13 rounded-xl overflow-hidden shadow-inner border border-white/10"
+                    style="grid-template-columns: repeat(13, minmax(0, 1fr));">
                     <!-- JSで動的生成（13列×10行） -->
                 </div>
                 <div class="flex items-center justify-between gap-2 pt-0.5">
-                    <button type="button" id="btn-add-to-preset" class="flex items-center space-x-2 hover:opacity-85 transition shrink-0">
-                        <span class="relative w-7 h-7 rounded-full border border-white/25 inline-block shrink-0" id="custom-preview-dot" style="background-color:#a8a6a1;">
-                            <span class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-sky-500 text-white text-[9px] flex items-center justify-center font-bold shadow">+</span>
+                    <button type="button" id="btn-add-to-preset"
+                        class="flex items-center space-x-2 hover:opacity-85 transition shrink-0">
+                        <span class="relative w-7 h-7 rounded-full border border-white/25 inline-block shrink-0"
+                            id="custom-preview-dot" style="background-color:#a8a6a1;">
+                            <span
+                                class="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-sky-500 text-white text-[9px] flex items-center justify-center font-bold shadow">+</span>
                         </span>
                         <span class="text-xs font-medium text-white/90 whitespace-nowrap">プリセットに追加</span>
                     </button>
 
                     <div class="flex items-center space-x-1.5 shrink-0">
-                        <div class="bg-[#2c2c2e] rounded-full px-2.5 py-1.5 flex items-center space-x-1 border border-white/10">
+                        <div
+                            class="bg-[#2c2c2e] rounded-full px-2.5 py-1.5 flex items-center space-x-1 border border-white/10">
                             <span class="text-[11px] text-white/60 font-semibold">HEX</span>
-                            <input type="text" id="color-hex-input" value="A8A6A1" maxlength="7" class="font-mono text-xs font-bold text-white bg-transparent w-14 uppercase outline-hidden text-center">
+                            <input type="text" id="color-hex-input" value="A8A6A1" maxlength="7"
+                                class="font-mono text-xs font-bold text-white bg-transparent w-14 uppercase outline-hidden text-center">
                         </div>
-                        <label class="w-8 h-8 rounded-full rainbow-ring-btn p-[3px] cursor-pointer shrink-0 flex items-center justify-center shadow" title="カスタムカラーホイール">
+                        <label
+                            class="w-8 h-8 rounded-full rainbow-ring-btn p-[3px] cursor-pointer shrink-0 flex items-center justify-center shadow"
+                            title="カスタムカラーホイール">
                             <span class="w-full h-full rounded-full bg-[#1c1c1e] flex items-center justify-center">
-                                <span id="rainbow-inner-dot" class="w-4 h-4 rounded-full" style="background-color:#a8a6a1;"></span>
+                                <span id="rainbow-inner-dot" class="w-4 h-4 rounded-full"
+                                    style="background-color:#a8a6a1;"></span>
                             </span>
                             <input type="color" id="color-picker-native" value="#a8a6a1" class="sr-only">
                         </label>
@@ -376,7 +456,9 @@
             <div id="color-shape-extra" class="hidden mt-4 pt-3.5 border-t border-white/10 space-y-3.5">
                 <div class="flex items-center justify-between">
                     <span class="text-[13px] font-medium text-white/95">塗りつぶしのカラー</span>
-                    <button type="button" id="btn-shape-fill-toggle" class="w-12 h-7 rounded-full bg-emerald-500 p-0.5 transition flex items-center justify-end" aria-checked="true">
+                    <button type="button" id="btn-shape-fill-toggle"
+                        class="w-12 h-7 rounded-full bg-emerald-500 p-0.5 transition flex items-center justify-end"
+                        aria-checked="true">
                         <span class="w-6 h-6 rounded-full bg-white shadow transition-transform"></span>
                     </button>
                 </div>
@@ -385,7 +467,8 @@
                         <span class="font-medium text-white/95">不透明度</span>
                         <span id="popover-opacity-val" class="font-mono text-white/80 text-xs">100%</span>
                     </div>
-                    <input type="range" id="popover-opacity-slider" min="10" max="100" value="100" class="gn-slider w-full">
+                    <input type="range" id="popover-opacity-slider" min="10" max="100" value="100"
+                        class="gn-slider w-full">
                 </div>
             </div>
         </div>
@@ -393,31 +476,46 @@
         <!-- メイン描画ワークスペース -->
         <main id="workspace" class="flex-1 relative w-full h-full overflow-hidden z-10">
             <!-- 左上常駐 Undo / Redo ピルバー（ペン状態・選択状態問わず常に左上に表示） -->
-            <div id="undo-redo-dock" class="absolute top-3 left-3 bg-[#2c2c2e]/95 backdrop-blur-md text-white rounded-full px-2 py-1.5 flex items-center space-x-1 shadow-xl border border-white/10 z-30">
-                <button type="button" id="btn-undo" class="w-8 h-8 rounded-full hover:bg-white/15 active:bg-white/25 text-white disabled:opacity-30 flex items-center justify-center transition" title="元に戻す (Ctrl+Z)">
+            <div id="undo-redo-dock"
+                class="absolute top-3 left-3 bg-[#2c2c2e]/95 backdrop-blur-md text-white rounded-full px-2 py-1.5 flex items-center space-x-1 shadow-xl border border-white/10 z-30">
+                <button type="button" id="btn-undo"
+                    class="w-8 h-8 rounded-full hover:bg-white/15 active:bg-white/25 text-white disabled:opacity-30 flex items-center justify-center transition"
+                    title="元に戻す (Ctrl+Z)">
                     <i class="fa-solid fa-rotate-left text-xs"></i>
                 </button>
-                <button type="button" id="btn-redo" class="w-8 h-8 rounded-full hover:bg-white/15 active:bg-white/25 text-white disabled:opacity-30 flex items-center justify-center transition" title="やり直す (Ctrl+Y)">
+                <button type="button" id="btn-redo"
+                    class="w-8 h-8 rounded-full hover:bg-white/15 active:bg-white/25 text-white disabled:opacity-30 flex items-center justify-center transition"
+                    title="やり直す (Ctrl+Y)">
                     <i class="fa-solid fa-rotate-right text-xs"></i>
                 </button>
             </div>
 
             <!-- 下段フローティングピルバー（ペン4種・太さ・3色ピル） -->
-            <div id="floating-pen-dock" class="absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-2 z-30 max-w-[96vw]">
+            <div id="floating-pen-dock"
+                class="absolute top-3 left-1/2 -translate-x-1/2 flex items-center gap-2 z-30 max-w-[96vw]">
                 <!-- 右ピル: 万年筆・鉛筆・マーカー・暗記テープ ｜ 太さ ｜ 3色 -->
-                <div id="tool-subbar" class="bg-[#2c2c2e]/95 backdrop-blur-md text-white rounded-full px-3 sm:px-4 py-1.5 flex items-center gap-2 sm:gap-2.5 shadow-xl border border-white/10 max-w-full">
+                <div id="tool-subbar"
+                    class="bg-[#2c2c2e]/95 backdrop-blur-md text-white rounded-full px-3 sm:px-4 py-1.5 flex items-center gap-2 sm:gap-2.5 shadow-xl border border-white/10 max-w-full">
                     <!-- ペンのロゴ群（万年筆・鉛筆・マーカー・暗記テープ） -->
                     <div id="pen-group-buttons" class="flex items-center space-x-0.5 sm:space-x-1 shrink-0">
-                        <button type="button" data-pen-tool="fountain" class="pen-sub-btn active w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-white/85 hover:bg-white/15 transition" title="万年筆">
+                        <button type="button" data-pen-tool="fountain"
+                            class="pen-sub-btn active w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-white/85 hover:bg-white/15 transition"
+                            title="万年筆">
                             <i class="fa-solid fa-pen-fancy text-xs sm:text-sm"></i>
                         </button>
-                        <button type="button" data-pen-tool="pencil" class="pen-sub-btn w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-white/85 hover:bg-white/15 transition" title="鉛筆">
+                        <button type="button" data-pen-tool="pencil"
+                            class="pen-sub-btn w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-white/85 hover:bg-white/15 transition"
+                            title="鉛筆">
                             <i class="fa-solid fa-pencil text-xs sm:text-sm"></i>
                         </button>
-                        <button type="button" data-pen-tool="highlighter" class="pen-sub-btn w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-white/85 hover:bg-white/15 transition" title="マーカー（蛍光ペン）">
+                        <button type="button" data-pen-tool="highlighter"
+                            class="pen-sub-btn w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-white/85 hover:bg-white/15 transition"
+                            title="マーカー（蛍光ペン）">
                             <i class="fa-solid fa-highlighter text-xs sm:text-sm"></i>
                         </button>
-                        <button type="button" data-pen-tool="tape" class="pen-sub-btn w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-white/85 hover:bg-white/15 transition" title="暗記テープ">
+                        <button type="button" data-pen-tool="tape"
+                            class="pen-sub-btn w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-white/85 hover:bg-white/15 transition"
+                            title="暗記テープ">
                             <i class="fa-solid fa-tape text-xs sm:text-sm"></i>
                         </button>
                     </div>
@@ -438,8 +536,10 @@
 
                     <!-- 消しゴム専用オプション（標準消し vs 一画消し） -->
                     <div id="subbar-eraser-options" class="hidden flex items-center space-x-1 shrink-0 text-xs">
-                        <button type="button" data-eraser-mode="partial" class="eraser-mode-btn px-2.5 py-1 rounded-full bg-white/20 text-white font-semibold transition">標準消し</button>
-                        <button type="button" data-eraser-mode="stroke" class="eraser-mode-btn px-2.5 py-1 rounded-full text-white/75 hover:bg-white/15 font-semibold transition">一画消し</button>
+                        <button type="button" data-eraser-mode="partial"
+                            class="eraser-mode-btn px-2.5 py-1 rounded-full bg-white/20 text-white font-semibold transition">標準消し</button>
+                        <button type="button" data-eraser-mode="stroke"
+                            class="eraser-mode-btn px-2.5 py-1 rounded-full text-white/75 hover:bg-white/15 font-semibold transition">一画消し</button>
                     </div>
                 </div>
             </div>
@@ -447,196 +547,316 @@
             <div id="paper-container" class="absolute top-0 left-0">
                 <div id="paper-sheet" class="paper-grid relative shadow-2xl rounded-xs overflow-hidden">
                     <!-- 背景PDF/画像レイヤー -->
-                    <canvas id="bg-canvas" class="absolute top-0 left-0 w-full h-full pointer-events-none" style="z-index: 5;"></canvas>
+                    <canvas id="bg-canvas" class="absolute top-0 left-0 w-full h-full pointer-events-none"
+                        style="z-index: 5;"></canvas>
                     <!-- 確定済みストロークレイヤー（一般の手書き用） -->
-                    <canvas id="committed-canvas" class="absolute top-0 left-0 w-full h-full pointer-events-none" style="z-index: 15;"></canvas>
+                    <canvas id="committed-canvas" class="absolute top-0 left-0 w-full h-full pointer-events-none"
+                        style="z-index: 15;"></canvas>
                     <!-- 描画中アクティブストロークレイヤー -->
                     <canvas id="main-canvas" class="absolute top-0 left-0 w-full h-full" style="z-index: 20;"></canvas>
                     <!-- 図形オブジェクトレイヤー -->
-                    <div id="shape-objects-layer" class="absolute top-0 left-0 w-full h-full pointer-events-none" style="z-index: 22;"></div>
+                    <div id="shape-objects-layer" class="absolute top-0 left-0 w-full h-full pointer-events-none"
+                        style="z-index: 22;"></div>
                     <!-- 貼り付け画像レイヤー -->
-                    <div id="image-objects-layer" class="absolute top-0 left-0 w-full h-full pointer-events-none" style="z-index: 25;"></div>
+                    <div id="image-objects-layer" class="absolute top-0 left-0 w-full h-full pointer-events-none"
+                        style="z-index: 25;"></div>
                     <!-- 付箋・テキストボックスレイヤー（基本は一番上のレイヤーに配置） -->
-                    <div id="sticky-objects-layer" class="absolute top-0 left-0 w-full h-full pointer-events-none" style="z-index: 30;"></div>
+                    <div id="sticky-objects-layer" class="absolute top-0 left-0 w-full h-full pointer-events-none"
+                        style="z-index: 30;"></div>
                     <!-- 暗記テープ（マスキングテープ）レイヤー -->
-                    <div id="tape-objects-layer" class="absolute top-0 left-0 w-full h-full pointer-events-none" style="z-index: 35;"></div>
+                    <div id="tape-objects-layer" class="absolute top-0 left-0 w-full h-full pointer-events-none"
+                        style="z-index: 35;"></div>
                     <!-- 投げ縄選択オーバーレイ -->
-                    <canvas id="lasso-canvas" class="absolute top-0 left-0 w-full h-full pointer-events-none" style="z-index: 40;"></canvas>
+                    <canvas id="lasso-canvas" class="absolute top-0 left-0 w-full h-full pointer-events-none"
+                        style="z-index: 40;"></canvas>
                 </div>
             </div>
 
             <!-- 投げ縄選択フローティングバー -->
-            <div id="lasso-action-bar" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900/95 text-white rounded-full px-3.5 py-2 flex items-center space-x-2 shadow-2xl z-40 text-xs font-semibold">
-                <button type="button" id="btn-lasso-color" class="px-2.5 py-1 rounded-full hover:bg-white/15 flex items-center space-x-1"><i class="fa-solid fa-palette text-sky-400"></i><span>色変更</span></button>
-                <button type="button" id="btn-lasso-duplicate" class="px-2.5 py-1 rounded-full hover:bg-white/15 flex items-center space-x-1"><i class="fa-regular fa-copy text-emerald-400"></i><span>複製</span></button>
-                <button type="button" id="btn-lasso-delete" class="px-2.5 py-1 rounded-full hover:bg-red-500/30 text-red-300 flex items-center space-x-1"><i class="fa-solid fa-trash-can"></i><span>削除</span></button>
+            <div id="lasso-action-bar"
+                class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900/95 text-white rounded-full px-3.5 py-2 flex items-center space-x-2 shadow-2xl z-40 text-xs font-semibold">
+                <button type="button" id="btn-lasso-color"
+                    class="px-2.5 py-1 rounded-full hover:bg-white/15 flex items-center space-x-1"><i
+                        class="fa-solid fa-palette text-sky-400"></i><span>色変更</span></button>
+                <button type="button" id="btn-lasso-duplicate"
+                    class="px-2.5 py-1 rounded-full hover:bg-white/15 flex items-center space-x-1"><i
+                        class="fa-regular fa-copy text-emerald-400"></i><span>複製</span></button>
+                <button type="button" id="btn-lasso-delete"
+                    class="px-2.5 py-1 rounded-full hover:bg-red-500/30 text-red-300 flex items-center space-x-1"><i
+                        class="fa-solid fa-trash-can"></i><span>削除</span></button>
             </div>
 
             <!-- PowerPoint風 図形選択パレット（図形ツール選択時に表示：1行構成） -->
-            <div id="shape-picker-popover" class="hidden absolute top-3 left-1/2 -translate-x-1/2 bg-[#2c2c2e]/95 backdrop-blur-md text-white border border-white/15 rounded-full px-3 py-1.5 shadow-2xl z-40 flex items-center gap-1.5 text-xs max-w-[96vw]">
-                <button type="button" data-shape-kind="freehand" class="shape-kind-btn w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition shrink-0" title="フリーハンド（手書き図形）">
+            <div id="shape-picker-popover"
+                class="hidden absolute top-3 left-1/2 -translate-x-1/2 bg-[#2c2c2e]/95 backdrop-blur-md text-white border border-white/15 rounded-full px-3 py-1.5 shadow-2xl z-40 flex items-center gap-1.5 text-xs max-w-[96vw]">
+                <button type="button" data-shape-kind="freehand"
+                    class="shape-kind-btn w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition shrink-0"
+                    title="フリーハンド（手書き図形）">
                     <i class="fa-solid fa-signature text-sm"></i>
                 </button>
-                <button type="button" data-shape-kind="elbow" class="shape-kind-btn w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition shrink-0" title="かくかく曲がる線・矢印">
-                    <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15 H10 V5 H16"/><polyline points="13,2 17,5 13,8"/></svg>
+                <button type="button" data-shape-kind="elbow"
+                    class="shape-kind-btn w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition shrink-0"
+                    title="かくかく曲がる線・矢印">
+                    <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 15 H10 V5 H16" />
+                        <polyline points="13,2 17,5 13,8" />
+                    </svg>
                 </button>
-                <button type="button" data-shape-kind="curved" class="shape-kind-btn w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition shrink-0" title="グネグネ曲がる線・矢印">
-                    <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15 C 3 6, 17 14, 17 5"/><polyline points="13,3 17,5 15,9"/></svg>
+                <button type="button" data-shape-kind="curved"
+                    class="shape-kind-btn w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition shrink-0"
+                    title="グネグネ曲がる線・矢印">
+                    <svg class="w-4 h-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 15 C 3 6, 17 14, 17 5" />
+                        <polyline points="13,3 17,5 15,9" />
+                    </svg>
                 </button>
 
                 <div class="w-px h-5 bg-white/25 mx-0.5 shrink-0"></div>
 
-                <button type="button" data-shape-kind="rect" class="shape-kind-btn w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition shrink-0" title="四角形">
+                <button type="button" data-shape-kind="rect"
+                    class="shape-kind-btn w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition shrink-0"
+                    title="四角形">
                     <i class="fa-regular fa-square text-sm"></i>
                 </button>
-                <button type="button" data-shape-kind="diamond" class="shape-kind-btn w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition shrink-0" title="ひし形">
+                <button type="button" data-shape-kind="diamond"
+                    class="shape-kind-btn w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition shrink-0"
+                    title="ひし形">
                     <i class="fa-solid fa-diamond text-sm"></i>
                 </button>
-                <button type="button" data-shape-kind="callout" class="shape-kind-btn w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition shrink-0" title="吹き出し">
+                <button type="button" data-shape-kind="callout"
+                    class="shape-kind-btn w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition shrink-0"
+                    title="吹き出し">
                     <i class="fa-regular fa-comment text-sm"></i>
                 </button>
 
                 <div class="w-px h-5 bg-white/25 mx-0.5 shrink-0"></div>
 
                 <!-- GoodNotes風カラーボタン（タップで新カラーバリューポップオーバーを表示） -->
-                <button type="button" id="btn-open-shape-color-popover" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition shrink-0" title="図形カラー・塗りつぶし・不透明度">
-                    <span id="shape-stroke-color-dot" class="w-5 h-5 rounded-full border-2 border-white/70 flex items-center justify-center" style="background-color:#2563eb;">
+                <button type="button" id="btn-open-shape-color-popover"
+                    class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition shrink-0"
+                    title="図形カラー・塗りつぶし・不透明度">
+                    <span id="shape-stroke-color-dot"
+                        class="w-5 h-5 rounded-full border-2 border-white/70 flex items-center justify-center"
+                        style="background-color:#2563eb;">
                         <i class="fa-solid fa-chevron-down text-[8px] text-white drop-shadow"></i>
                     </span>
                 </button>
 
-                <button type="button" id="btn-toggle-shape-stroke-popover" class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition shrink-0 text-white/90" title="線の種類・矢印設定">
+                <button type="button" id="btn-toggle-shape-stroke-popover"
+                    class="w-8 h-8 rounded-full hover:bg-white/15 flex items-center justify-center transition shrink-0 text-white/90"
+                    title="線の種類・矢印設定">
                     <i class="fa-solid fa-sliders text-xs"></i>
                 </button>
             </div>
 
             <!-- ストローク設定ポップオーバー -->
-            <div id="shape-stroke-settings-popover" class="hidden absolute top-14 left-1/2 -translate-x-1/2 bg-[#2c2c2e]/95 backdrop-blur-md text-white border border-white/15 rounded-full px-3.5 py-1.5 shadow-2xl z-40 flex items-center gap-2 text-xs max-w-[96vw] overflow-x-auto no-scrollbar">
+            <div id="shape-stroke-settings-popover"
+                class="hidden absolute top-14 left-1/2 -translate-x-1/2 bg-[#2c2c2e]/95 backdrop-blur-md text-white border border-white/15 rounded-full px-3.5 py-1.5 shadow-2xl z-40 flex items-center gap-2 text-xs max-w-[96vw] overflow-x-auto no-scrollbar">
                 <div class="flex items-center space-x-1 shrink-0" title="線の種類">
-                    <button type="button" data-line-style="solid" class="shape-line-style-btn px-2 py-1 rounded-full bg-sky-500/30 ring-1 ring-sky-400 font-bold text-[11px]">実線</button>
-                    <button type="button" data-line-style="dashed" class="shape-line-style-btn px-2 py-1 rounded-full hover:bg-white/15 font-bold text-[11px]">破線</button>
-                    <button type="button" data-line-style="dotted" class="shape-line-style-btn px-2 py-1 rounded-full hover:bg-white/15 font-bold text-[11px]">点線</button>
+                    <button type="button" data-line-style="solid"
+                        class="shape-line-style-btn px-2 py-1 rounded-full bg-sky-500/30 ring-1 ring-sky-400 font-bold text-[11px]">実線</button>
+                    <button type="button" data-line-style="dashed"
+                        class="shape-line-style-btn px-2 py-1 rounded-full hover:bg-white/15 font-bold text-[11px]">破線</button>
+                    <button type="button" data-line-style="dotted"
+                        class="shape-line-style-btn px-2 py-1 rounded-full hover:bg-white/15 font-bold text-[11px]">点線</button>
                 </div>
 
                 <div class="w-px h-4 bg-white/20 shrink-0"></div>
 
-                <button type="button" id="btn-shape-rounded-toggle" class="px-2.5 py-1 rounded-full hover:bg-white/15 flex items-center shrink-0 font-semibold text-[11px]" title="角丸 ON/OFF">
+                <button type="button" id="btn-shape-rounded-toggle"
+                    class="px-2.5 py-1 rounded-full hover:bg-white/15 flex items-center shrink-0 font-semibold text-[11px]"
+                    title="角丸 ON/OFF">
                     <span>角丸:OFF</span>
                 </button>
 
                 <div class="w-px h-4 bg-white/20 shrink-0"></div>
 
                 <div class="flex items-center space-x-1 shrink-0" title="矢印の始点・終点">
-                    <button type="button" id="btn-shape-arrow-start" class="px-2 py-1 rounded-full hover:bg-white/15 font-bold text-[11px]" title="始点矢印">←始</button>
-                    <button type="button" id="btn-shape-arrow-end" class="px-2 py-1 rounded-full bg-sky-500/30 ring-1 ring-sky-400 font-bold text-[11px]" title="終点矢印">終→</button>
+                    <button type="button" id="btn-shape-arrow-start"
+                        class="px-2 py-1 rounded-full hover:bg-white/15 font-bold text-[11px]" title="始点矢印">←始</button>
+                    <button type="button" id="btn-shape-arrow-end"
+                        class="px-2 py-1 rounded-full bg-sky-500/30 ring-1 ring-sky-400 font-bold text-[11px]"
+                        title="終点矢印">終→</button>
                 </div>
 
                 <div class="w-px h-4 bg-white/20 shrink-0"></div>
 
-                <button type="button" id="btn-shape-stroke-open-colors" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 font-bold text-[11px] flex items-center space-x-1 shrink-0">
+                <button type="button" id="btn-shape-stroke-open-colors"
+                    class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 font-bold text-[11px] flex items-center space-x-1 shrink-0">
                     <i class="fa-solid fa-palette text-sky-300"></i>
                     <span>カラー設定</span>
                 </button>
             </div>
 
             <!-- 付箋カラー＆スタイル選択パレット（付箋ツール選択時・付箋選択時に表示） -->
-            <div id="sticky-picker-popover" class="hidden absolute top-3 left-1/2 -translate-x-1/2 bg-[#2c2c2e]/95 backdrop-blur-md text-white border border-white/15 rounded-full px-3.5 py-1.5 shadow-2xl z-30 flex items-center gap-2 text-xs max-w-[96vw] overflow-x-auto no-scrollbar">
-                <span class="font-bold text-white/80 shrink-0"><i class="fa-regular fa-note-sticky text-amber-300 mr-1"></i>付箋色</span>
+            <div id="sticky-picker-popover"
+                class="hidden absolute top-3 left-1/2 -translate-x-1/2 bg-[#2c2c2e]/95 backdrop-blur-md text-white border border-white/15 rounded-full px-3.5 py-1.5 shadow-2xl z-30 flex items-center gap-2 text-xs max-w-[96vw] overflow-x-auto no-scrollbar">
+                <span class="font-bold text-white/80 shrink-0"><i
+                        class="fa-regular fa-note-sticky text-amber-300 mr-1"></i>付箋色</span>
                 <div class="w-px h-4 bg-white/20 shrink-0"></div>
                 <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
-                    <button type="button" data-sticky-color="yellow" class="sticky-color-btn w-6 h-6 rounded-full bg-amber-200 border border-amber-400 ring-2 ring-white ring-offset-2 ring-offset-[#2c2c2e] transition shrink-0" title="イエロー"></button>
-                    <button type="button" data-sticky-color="pink" class="sticky-color-btn w-6 h-6 rounded-full bg-rose-200 border border-rose-400 transition shrink-0" title="ピンク"></button>
-                    <button type="button" data-sticky-color="blue" class="sticky-color-btn w-6 h-6 rounded-full bg-sky-200 border border-sky-400 transition shrink-0" title="ブルー"></button>
-                    <button type="button" data-sticky-color="green" class="sticky-color-btn w-6 h-6 rounded-full bg-emerald-200 border border-emerald-400 transition shrink-0" title="グリーン"></button>
-                    <button type="button" data-sticky-color="purple" class="sticky-color-btn w-6 h-6 rounded-full bg-purple-200 border border-purple-400 transition shrink-0" title="パープル"></button>
-                    <button type="button" data-sticky-color="white" class="sticky-color-btn w-6 h-6 rounded-full bg-white border border-slate-300 transition shrink-0" title="ホワイト"></button>
+                    <button type="button" data-sticky-color="yellow"
+                        class="sticky-color-btn w-6 h-6 rounded-full bg-amber-200 border border-amber-400 ring-2 ring-white ring-offset-2 ring-offset-[#2c2c2e] transition shrink-0"
+                        title="イエロー"></button>
+                    <button type="button" data-sticky-color="pink"
+                        class="sticky-color-btn w-6 h-6 rounded-full bg-rose-200 border border-rose-400 transition shrink-0"
+                        title="ピンク"></button>
+                    <button type="button" data-sticky-color="blue"
+                        class="sticky-color-btn w-6 h-6 rounded-full bg-sky-200 border border-sky-400 transition shrink-0"
+                        title="ブルー"></button>
+                    <button type="button" data-sticky-color="green"
+                        class="sticky-color-btn w-6 h-6 rounded-full bg-emerald-200 border border-emerald-400 transition shrink-0"
+                        title="グリーン"></button>
+                    <button type="button" data-sticky-color="purple"
+                        class="sticky-color-btn w-6 h-6 rounded-full bg-purple-200 border border-purple-400 transition shrink-0"
+                        title="パープル"></button>
+                    <button type="button" data-sticky-color="white"
+                        class="sticky-color-btn w-6 h-6 rounded-full bg-white border border-slate-300 transition shrink-0"
+                        title="ホワイト"></button>
                 </div>
                 <div class="w-px h-4 bg-white/20 shrink-0"></div>
-                <button type="button" id="btn-open-sticky-color-popover" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition shrink-0" title="付箋のカラー設定を開く">
-                    <span id="sticky-color-popover-dot" class="w-5 h-5 rounded-full border border-white/60 flex items-center justify-center" style="background-color:#fef3c7;">
+                <button type="button" id="btn-open-sticky-color-popover"
+                    class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition shrink-0"
+                    title="付箋のカラー設定を開く">
+                    <span id="sticky-color-popover-dot"
+                        class="w-5 h-5 rounded-full border border-white/60 flex items-center justify-center"
+                        style="background-color:#fef3c7;">
                         <i class="fa-solid fa-sliders text-[8px] text-slate-800"></i>
                     </span>
                 </button>
             </div>
 
             <!-- 図形スタイル編集フローティングバー -->
-            <div id="shape-style-bar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl shadow-2xl p-3 z-40 flex flex-wrap items-center gap-3 text-xs max-w-[95vw]">
+            <div id="shape-style-bar"
+                class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-white/95 backdrop-blur-md border border-slate-200 rounded-2xl shadow-2xl p-3 z-40 flex flex-wrap items-center gap-3 text-xs max-w-[95vw]">
                 <div class="flex items-center space-x-1">
                     <span class="font-bold text-slate-500">中:</span>
-                    <button type="button" data-fill="transparent" class="shape-fill-btn w-6 h-6 rounded-full border border-slate-300 bg-white flex items-center justify-center text-[10px] text-red-500 font-bold" title="透明">／</button>
-                    <button type="button" data-fill="#ffffff" class="shape-fill-btn w-6 h-6 rounded-full border border-slate-300 bg-white"></button>
-                    <button type="button" data-fill="#dbeafe" class="shape-fill-btn w-6 h-6 rounded-full border border-slate-300 bg-blue-100"></button>
-                    <button type="button" data-fill="#fef3c7" class="shape-fill-btn w-6 h-6 rounded-full border border-slate-300 bg-amber-100"></button>
-                    <button type="button" data-fill="#fee2e2" class="shape-fill-btn w-6 h-6 rounded-full border border-slate-300 bg-red-100"></button>
-                    <button type="button" data-fill="#dcfce7" class="shape-fill-btn w-6 h-6 rounded-full border border-slate-300 bg-emerald-100"></button>
+                    <button type="button" data-fill="transparent"
+                        class="shape-fill-btn w-6 h-6 rounded-full border border-slate-300 bg-white flex items-center justify-center text-[10px] text-red-500 font-bold"
+                        title="透明">／</button>
+                    <button type="button" data-fill="#ffffff"
+                        class="shape-fill-btn w-6 h-6 rounded-full border border-slate-300 bg-white"></button>
+                    <button type="button" data-fill="#dbeafe"
+                        class="shape-fill-btn w-6 h-6 rounded-full border border-slate-300 bg-blue-100"></button>
+                    <button type="button" data-fill="#fef3c7"
+                        class="shape-fill-btn w-6 h-6 rounded-full border border-slate-300 bg-amber-100"></button>
+                    <button type="button" data-fill="#fee2e2"
+                        class="shape-fill-btn w-6 h-6 rounded-full border border-slate-300 bg-red-100"></button>
+                    <button type="button" data-fill="#dcfce7"
+                        class="shape-fill-btn w-6 h-6 rounded-full border border-slate-300 bg-emerald-100"></button>
                 </div>
                 <div class="flex items-center space-x-1">
                     <span class="font-bold text-slate-500">枠:</span>
-                    <button type="button" data-stroke="transparent" class="shape-stroke-btn w-6 h-6 rounded-full border border-slate-300 bg-white flex items-center justify-center text-[10px] text-red-500 font-bold" title="枠なし">／</button>
-                    <button type="button" data-stroke="#1e293b" class="shape-stroke-btn w-6 h-6 rounded-full bg-slate-800"></button>
-                    <button type="button" data-stroke="#2563eb" class="shape-stroke-btn w-6 h-6 rounded-full bg-blue-600"></button>
-                    <button type="button" data-stroke="#dc2626" class="shape-stroke-btn w-6 h-6 rounded-full bg-red-600"></button>
-                    <button type="button" data-stroke="#16a34a" class="shape-stroke-btn w-6 h-6 rounded-full bg-green-600"></button>
+                    <button type="button" data-stroke="transparent"
+                        class="shape-stroke-btn w-6 h-6 rounded-full border border-slate-300 bg-white flex items-center justify-center text-[10px] text-red-500 font-bold"
+                        title="枠なし">／</button>
+                    <button type="button" data-stroke="#1e293b"
+                        class="shape-stroke-btn w-6 h-6 rounded-full bg-slate-800"></button>
+                    <button type="button" data-stroke="#2563eb"
+                        class="shape-stroke-btn w-6 h-6 rounded-full bg-blue-600"></button>
+                    <button type="button" data-stroke="#dc2626"
+                        class="shape-stroke-btn w-6 h-6 rounded-full bg-red-600"></button>
+                    <button type="button" data-stroke="#16a34a"
+                        class="shape-stroke-btn w-6 h-6 rounded-full bg-green-600"></button>
                 </div>
                 <div class="flex items-center space-x-1">
                     <span class="font-bold text-slate-500">太さ:</span>
-                    <button type="button" data-swidth="1.5" class="shape-width-btn px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 font-semibold">極細</button>
-                    <button type="button" data-swidth="2" class="shape-width-btn px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 font-semibold">細</button>
-                    <button type="button" data-swidth="4" class="shape-width-btn px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 font-semibold">中</button>
-                    <button type="button" data-swidth="7" class="shape-width-btn px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 font-semibold">太</button>
+                    <button type="button" data-swidth="1.5"
+                        class="shape-width-btn px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 font-semibold">極細</button>
+                    <button type="button" data-swidth="2"
+                        class="shape-width-btn px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 font-semibold">細</button>
+                    <button type="button" data-swidth="4"
+                        class="shape-width-btn px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 font-semibold">中</button>
+                    <button type="button" data-swidth="7"
+                        class="shape-width-btn px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 font-semibold">太</button>
                 </div>
                 <div class="flex items-center space-x-1.5">
                     <span class="font-bold text-slate-500">不透明度:</span>
-                    <input type="range" id="shape-opacity-slider" min="15" max="100" value="100" class="w-20 accent-blue-600">
+                    <input type="range" id="shape-opacity-slider" min="15" max="100" value="100"
+                        class="w-20 accent-blue-600">
                     <span id="shape-opacity-val" class="font-mono text-[11px] w-8">100%</span>
                 </div>
-                <button type="button" id="btn-delete-selected-shape" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold"><i class="fa-solid fa-trash-can"></i></button>
+                <button type="button" id="btn-delete-selected-shape"
+                    class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-bold"><i
+                        class="fa-solid fa-trash-can"></i></button>
             </div>
 
             <!-- テキスト書式編集フローティングバー（テキストボックス・付箋の文字入力中に表示） -->
-            <div id="text-format-bar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#2c2c2e]/95 backdrop-blur-md text-white border border-white/15 rounded-2xl shadow-2xl px-3 py-2 z-40 flex flex-wrap items-center gap-2 text-xs max-w-[96vw]">
+            <div id="text-format-bar"
+                class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#2c2c2e]/95 backdrop-blur-md text-white border border-white/15 rounded-2xl shadow-2xl px-3 py-2 z-40 flex flex-wrap items-center gap-2 text-xs max-w-[96vw]">
                 <!-- 文字サイズ（− / サイズ表示 / ＋） -->
                 <div class="flex items-center space-x-1 bg-white/10 rounded-xl px-1.5 py-1">
-                    <button type="button" id="btn-text-size-down" class="w-6 h-6 rounded-lg hover:bg-white/15 flex items-center justify-center font-bold" title="文字を小さく"><i class="fa-solid fa-minus text-[10px]"></i></button>
+                    <button type="button" id="btn-text-size-down"
+                        class="w-6 h-6 rounded-lg hover:bg-white/15 flex items-center justify-center font-bold"
+                        title="文字を小さく"><i class="fa-solid fa-minus text-[10px]"></i></button>
                     <span id="text-size-label" class="font-mono text-[11px] font-bold w-8 text-center">14px</span>
-                    <button type="button" id="btn-text-size-up" class="w-6 h-6 rounded-lg hover:bg-white/15 flex items-center justify-center font-bold" title="文字を大きく"><i class="fa-solid fa-plus text-[10px]"></i></button>
+                    <button type="button" id="btn-text-size-up"
+                        class="w-6 h-6 rounded-lg hover:bg-white/15 flex items-center justify-center font-bold"
+                        title="文字を大きく"><i class="fa-solid fa-plus text-[10px]"></i></button>
                 </div>
 
                 <div class="w-px h-5 bg-white/20"></div>
 
                 <!-- 太字・下線 -->
                 <div class="flex items-center space-x-1">
-                    <button type="button" id="btn-text-bold" class="w-7 h-7 rounded-lg hover:bg-white/15 font-serif font-bold text-sm flex items-center justify-center transition" title="太字">B</button>
-                    <button type="button" id="btn-text-underline" class="w-7 h-7 rounded-lg hover:bg-white/15 underline font-serif font-bold text-sm flex items-center justify-center transition" title="下線">U</button>
+                    <button type="button" id="btn-text-bold"
+                        class="w-7 h-7 rounded-lg hover:bg-white/15 font-serif font-bold text-sm flex items-center justify-center transition"
+                        title="太字">B</button>
+                    <button type="button" id="btn-text-underline"
+                        class="w-7 h-7 rounded-lg hover:bg-white/15 underline font-serif font-bold text-sm flex items-center justify-center transition"
+                        title="下線">U</button>
                 </div>
 
                 <div class="w-px h-5 bg-white/20"></div>
 
                 <!-- 配置（左揃え・中央揃え・右揃え） -->
                 <div class="flex items-center space-x-1">
-                    <button type="button" data-text-align="left" class="text-align-btn w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center transition" title="左揃え"><i class="fa-solid fa-align-left"></i></button>
-                    <button type="button" data-text-align="center" class="text-align-btn w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center transition" title="中央揃え"><i class="fa-solid fa-align-center"></i></button>
-                    <button type="button" data-text-align="right" class="text-align-btn w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center transition" title="右揃え"><i class="fa-solid fa-align-right"></i></button>
+                    <button type="button" data-text-align="left"
+                        class="text-align-btn w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center transition"
+                        title="左揃え"><i class="fa-solid fa-align-left"></i></button>
+                    <button type="button" data-text-align="center"
+                        class="text-align-btn w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center transition"
+                        title="中央揃え"><i class="fa-solid fa-align-center"></i></button>
+                    <button type="button" data-text-align="right"
+                        class="text-align-btn w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center transition"
+                        title="右揃え"><i class="fa-solid fa-align-right"></i></button>
                 </div>
 
                 <div class="w-px h-5 bg-white/20"></div>
 
                 <!-- リスト（箇条書き・番号付きリスト） -->
                 <div class="flex items-center space-x-1">
-                    <button type="button" data-list-type="bullet" class="text-list-btn w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center transition" title="箇条書きリスト"><i class="fa-solid fa-list-ul"></i></button>
-                    <button type="button" data-list-type="number" class="text-list-btn w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center transition" title="番号付きリスト"><i class="fa-solid fa-list-ol"></i></button>
+                    <button type="button" data-list-type="bullet"
+                        class="text-list-btn w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center transition"
+                        title="箇条書きリスト"><i class="fa-solid fa-list-ul"></i></button>
+                    <button type="button" data-list-type="number"
+                        class="text-list-btn w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center transition"
+                        title="番号付きリスト"><i class="fa-solid fa-list-ol"></i></button>
                 </div>
 
                 <div class="w-px h-5 bg-white/20"></div>
 
                 <!-- 文字色スロット -->
                 <div class="flex items-center space-x-1.5">
-                    <button type="button" data-text-color="#1e293b" class="text-color-btn w-5 h-5 rounded-full bg-slate-800 border border-white/50 transition" title="黒"></button>
-                    <button type="button" data-text-color="#dc2626" class="text-color-btn w-5 h-5 rounded-full bg-red-600 border border-white/50 transition" title="赤"></button>
-                    <button type="button" data-text-color="#2563eb" class="text-color-btn w-5 h-5 rounded-full bg-blue-600 border border-white/50 transition" title="青"></button>
-                    <button type="button" data-text-color="#16a34a" class="text-color-btn w-5 h-5 rounded-full bg-green-600 border border-white/50 transition" title="緑"></button>
-                    <button type="button" data-text-color="#ea580c" class="text-color-btn w-5 h-5 rounded-full bg-orange-600 border border-white/50 transition" title="オレンジ"></button>
-                    <input type="color" id="text-color-picker" value="#1e293b" class="w-6 h-6 rounded-full border-0 bg-transparent cursor-pointer" title="カスタム文字色">
+                    <button type="button" data-text-color="#1e293b"
+                        class="text-color-btn w-5 h-5 rounded-full bg-slate-800 border border-white/50 transition"
+                        title="黒"></button>
+                    <button type="button" data-text-color="#dc2626"
+                        class="text-color-btn w-5 h-5 rounded-full bg-red-600 border border-white/50 transition"
+                        title="赤"></button>
+                    <button type="button" data-text-color="#2563eb"
+                        class="text-color-btn w-5 h-5 rounded-full bg-blue-600 border border-white/50 transition"
+                        title="青"></button>
+                    <button type="button" data-text-color="#16a34a"
+                        class="text-color-btn w-5 h-5 rounded-full bg-green-600 border border-white/50 transition"
+                        title="緑"></button>
+                    <button type="button" data-text-color="#ea580c"
+                        class="text-color-btn w-5 h-5 rounded-full bg-orange-600 border border-white/50 transition"
+                        title="オレンジ"></button>
+                    <input type="color" id="text-color-picker" value="#1e293b"
+                        class="w-6 h-6 rounded-full border-0 bg-transparent cursor-pointer" title="カスタム文字色">
                 </div>
             </div>
         </main>
@@ -646,78 +866,111 @@
     <!-- 3. 各種モーダル群（新規フォルダ・新規ノート・ページ全体一覧・用紙設定など） -->
     <!-- ===================================================================== -->
     <!-- 新規フォルダモーダル -->
-    <div id="new-folder-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs items-center justify-center p-4 z-50">
+    <div id="new-folder-modal"
+        class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs items-center justify-center p-4 z-50">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-5">
             <h3 class="font-bold text-base text-slate-800 mb-3 flex items-center space-x-2">
                 <i class="fa-solid fa-folder-plus text-amber-500"></i>
                 <span>新規フォルダを作成</span>
             </h3>
-            <input type="text" id="new-folder-name" placeholder="フォルダ名（例：数学、英語、会議メモ）" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 outline-hidden text-sm mb-4">
+            <input type="text" id="new-folder-name" placeholder="フォルダ名（例：数学、英語、会議メモ）"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-blue-500 outline-hidden text-sm mb-4">
             <div class="flex justify-end space-x-2">
-                <button type="button" id="btn-cancel-folder" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">キャンセル</button>
-                <button type="button" id="btn-confirm-folder" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">作成する</button>
+                <button type="button" id="btn-cancel-folder"
+                    class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">キャンセル</button>
+                <button type="button" id="btn-confirm-folder"
+                    class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">作成する</button>
             </div>
         </div>
     </div>
 
     <!-- 新規ノートモーダル -->
-    <div id="new-notebook-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs items-center justify-center p-4 z-50">
+    <div id="new-notebook-modal"
+        class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs items-center justify-center p-4 z-50">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-5 max-h-[90vh] overflow-y-auto">
             <h3 class="font-bold text-base text-slate-800 mb-3 flex items-center space-x-2">
                 <i class="fa-solid fa-book text-blue-600"></i>
                 <span>新規ノートブックを作成</span>
             </h3>
             <label class="block text-xs font-bold text-slate-600 mb-1">ノートタイトル</label>
-            <input type="text" id="new-notebook-title" placeholder="無題のノート" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-blue-500 outline-hidden text-sm mb-4">
+            <input type="text" id="new-notebook-title" placeholder="無題のノート"
+                class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-blue-500 outline-hidden text-sm mb-4">
 
             <label class="block text-xs font-bold text-slate-600 mb-1.5">表紙カラー</label>
             <div class="flex items-center space-x-2.5 mb-4">
-                <button type="button" data-cover="bg-blue-600" class="cover-color-btn w-8 h-8 rounded-full bg-blue-600 ring-2 ring-offset-2 ring-blue-500"></button>
-                <button type="button" data-cover="bg-emerald-600" class="cover-color-btn w-8 h-8 rounded-full bg-emerald-600"></button>
-                <button type="button" data-cover="bg-rose-600" class="cover-color-btn w-8 h-8 rounded-full bg-rose-600"></button>
-                <button type="button" data-cover="bg-amber-500" class="cover-color-btn w-8 h-8 rounded-full bg-amber-500"></button>
-                <button type="button" data-cover="bg-purple-600" class="cover-color-btn w-8 h-8 rounded-full bg-purple-600"></button>
-                <button type="button" data-cover="bg-slate-800" class="cover-color-btn w-8 h-8 rounded-full bg-slate-800"></button>
+                <button type="button" data-cover="bg-blue-600"
+                    class="cover-color-btn w-8 h-8 rounded-full bg-blue-600 ring-2 ring-offset-2 ring-blue-500"></button>
+                <button type="button" data-cover="bg-emerald-600"
+                    class="cover-color-btn w-8 h-8 rounded-full bg-emerald-600"></button>
+                <button type="button" data-cover="bg-rose-600"
+                    class="cover-color-btn w-8 h-8 rounded-full bg-rose-600"></button>
+                <button type="button" data-cover="bg-amber-500"
+                    class="cover-color-btn w-8 h-8 rounded-full bg-amber-500"></button>
+                <button type="button" data-cover="bg-purple-600"
+                    class="cover-color-btn w-8 h-8 rounded-full bg-purple-600"></button>
+                <button type="button" data-cover="bg-slate-800"
+                    class="cover-color-btn w-8 h-8 rounded-full bg-slate-800"></button>
             </div>
 
             <label class="block text-xs font-bold text-slate-600 mb-1.5">用紙サイズ</label>
             <div class="grid grid-cols-2 gap-2 mb-4 text-xs">
-                <button type="button" data-size-preset="a4" class="new-nb-size-btn px-3 py-2 rounded-xl border border-blue-500 bg-blue-50/50 text-blue-700 font-semibold text-left">A4 縦（標準）</button>
-                <button type="button" data-size-preset="a4_landscape" class="new-nb-size-btn px-3 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold text-left">A4 横（ワイド）</button>
-                <button type="button" data-size-preset="b5" class="new-nb-size-btn px-3 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold text-left">B5 ノート</button>
-                <button type="button" data-size-preset="whiteboard" class="new-nb-size-btn px-3 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold text-left">ホワイトボード (∞)</button>
+                <button type="button" data-size-preset="a4"
+                    class="new-nb-size-btn px-3 py-2 rounded-xl border border-blue-500 bg-blue-50/50 text-blue-700 font-semibold text-left">A4
+                    縦（標準）</button>
+                <button type="button" data-size-preset="a4_landscape"
+                    class="new-nb-size-btn px-3 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold text-left">A4
+                    横（ワイド）</button>
+                <button type="button" data-size-preset="b5"
+                    class="new-nb-size-btn px-3 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold text-left">B5
+                    ノート</button>
+                <button type="button" data-size-preset="whiteboard"
+                    class="new-nb-size-btn px-3 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold text-left">ホワイトボード
+                    (∞)</button>
             </div>
 
             <label class="block text-xs font-bold text-slate-600 mb-1.5">用紙テンプレート</label>
             <div class="grid grid-cols-3 gap-2 mb-5 text-xs">
-                <button type="button" data-template="paper-grid" class="new-nb-template-btn px-3 py-2 rounded-xl border border-blue-500 bg-blue-50/50 text-blue-700 font-semibold">方眼</button>
-                <button type="button" data-template="paper-lined" class="new-nb-template-btn px-3 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold">横罫線</button>
-                <button type="button" data-template="paper-blank" class="new-nb-template-btn px-3 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold">無地</button>
-                <button type="button" data-template="paper-dotted" class="new-nb-template-btn px-3 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold">ドット</button>
-                <button type="button" data-template="paper-dark" class="new-nb-template-btn px-3 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold">ダーク方眼</button>
+                <button type="button" data-template="paper-grid"
+                    class="new-nb-template-btn px-3 py-2 rounded-xl border border-blue-500 bg-blue-50/50 text-blue-700 font-semibold">方眼</button>
+                <button type="button" data-template="paper-lined"
+                    class="new-nb-template-btn px-3 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold">横罫線</button>
+                <button type="button" data-template="paper-blank"
+                    class="new-nb-template-btn px-3 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold">無地</button>
+                <button type="button" data-template="paper-dotted"
+                    class="new-nb-template-btn px-3 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold">ドット</button>
+                <button type="button" data-template="paper-dark"
+                    class="new-nb-template-btn px-3 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold">ダーク方眼</button>
             </div>
 
             <div class="flex justify-end space-x-2">
-                <button type="button" id="btn-cancel-notebook" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">キャンセル</button>
-                <button type="button" id="btn-confirm-notebook" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">ノートを開く</button>
+                <button type="button" id="btn-cancel-notebook"
+                    class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">キャンセル</button>
+                <button type="button" id="btn-confirm-notebook"
+                    class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">ノートを開く</button>
             </div>
         </div>
     </div>
 
     <!-- 頁全体を見る（ノートの全貌＆変更日まとめ）左スライドドロワー -->
-    <div id="page-list-modal" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-50 transition-opacity duration-200">
-        <div id="page-list-drawer" class="bg-white shadow-2xl w-72 sm:w-80 md:w-96 h-full flex flex-col overflow-hidden border-r border-slate-200 transform -translate-x-full transition-transform duration-250 ease-out">
-            <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2 bg-slate-50/80 shrink-0">
+    <div id="page-list-modal"
+        class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] z-50 transition-opacity duration-200">
+        <div id="page-list-drawer"
+            class="bg-white shadow-2xl w-72 sm:w-80 md:w-96 h-full flex flex-col overflow-hidden border-r border-slate-200 transform -translate-x-full transition-transform duration-250 ease-out">
+            <div
+                class="px-4 py-3 border-b border-slate-200 flex items-center justify-between gap-2 bg-slate-50/80 shrink-0">
                 <div class="flex items-center space-x-2 min-w-0">
                     <i class="fa-solid fa-table-columns text-blue-600"></i>
                     <h3 class="font-bold text-sm text-slate-800 truncate">ノートの全貌</h3>
                 </div>
                 <div class="flex items-center space-x-1.5 shrink-0">
                     <div class="bg-slate-200/80 p-0.5 rounded-lg flex text-[11px] font-semibold">
-                        <button type="button" id="btn-view-mode-order" class="px-2 py-1 rounded-md bg-white text-blue-600 shadow-xs">ページ順</button>
-                        <button type="button" id="btn-view-mode-date" class="px-2 py-1 rounded-md text-slate-600 hover:text-slate-900">変更日</button>
+                        <button type="button" id="btn-view-mode-order"
+                            class="px-2 py-1 rounded-md bg-white text-blue-600 shadow-xs">ページ順</button>
+                        <button type="button" id="btn-view-mode-date"
+                            class="px-2 py-1 rounded-md text-slate-600 hover:text-slate-900">変更日</button>
                     </div>
-                    <button type="button" id="btn-close-page-list" class="w-7 h-7 rounded-lg bg-slate-200/70 hover:bg-slate-300/70 text-slate-600 flex items-center justify-center">
+                    <button type="button" id="btn-close-page-list"
+                        class="w-7 h-7 rounded-lg bg-slate-200/70 hover:bg-slate-300/70 text-slate-600 flex items-center justify-center">
                         <i class="fa-solid fa-xmark text-xs"></i>
                     </button>
                 </div>
@@ -729,78 +982,107 @@
     </div>
 
     <!-- 用紙サイズ・テンプレート設定モーダル -->
-    <div id="template-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs items-center justify-center p-4 z-50">
+    <div id="template-modal"
+        class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs items-center justify-center p-4 z-50">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-5">
             <div class="flex items-center justify-between mb-3">
                 <h3 class="font-bold text-base text-slate-800">用紙サイズ・テンプレート変更</h3>
-                <button type="button" id="btn-close-template" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+                <button type="button" id="btn-close-template"
+                    class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center"><i
+                        class="fa-solid fa-xmark"></i></button>
             </div>
             <label class="block text-xs font-bold text-slate-600 mb-1.5">用紙サイズ</label>
             <div class="grid grid-cols-2 gap-2 mb-4 text-xs">
-                <button type="button" data-size-preset="a4" class="size-preset-option px-3 py-2 rounded-xl border border-slate-200 font-semibold text-left">A4 縦</button>
-                <button type="button" data-size-preset="a4_landscape" class="size-preset-option px-3 py-2 rounded-xl border border-slate-200 font-semibold text-left">A4 横</button>
-                <button type="button" data-size-preset="b5" class="size-preset-option px-3 py-2 rounded-xl border border-slate-200 font-semibold text-left">B5</button>
-                <button type="button" data-size-preset="whiteboard" class="size-preset-option px-3 py-2 rounded-xl border border-slate-200 font-semibold text-left">ホワイトボード (∞)</button>
+                <button type="button" data-size-preset="a4"
+                    class="size-preset-option px-3 py-2 rounded-xl border border-slate-200 font-semibold text-left">A4
+                    縦</button>
+                <button type="button" data-size-preset="a4_landscape"
+                    class="size-preset-option px-3 py-2 rounded-xl border border-slate-200 font-semibold text-left">A4
+                    横</button>
+                <button type="button" data-size-preset="b5"
+                    class="size-preset-option px-3 py-2 rounded-xl border border-slate-200 font-semibold text-left">B5</button>
+                <button type="button" data-size-preset="whiteboard"
+                    class="size-preset-option px-3 py-2 rounded-xl border border-slate-200 font-semibold text-left">ホワイトボード
+                    (∞)</button>
             </div>
             <label class="block text-xs font-bold text-slate-600 mb-1.5">用紙パターン</label>
             <div class="grid grid-cols-3 gap-2 text-xs">
-                <button type="button" data-template="paper-blank" class="template-option px-3 py-2.5 rounded-xl border border-slate-200 hover:border-blue-500 font-semibold">無地</button>
-                <button type="button" data-template="paper-lined" class="template-option px-3 py-2.5 rounded-xl border border-slate-200 hover:border-blue-500 font-semibold">横罫線</button>
-                <button type="button" data-template="paper-grid" class="template-option px-3 py-2.5 rounded-xl border border-slate-200 hover:border-blue-500 font-semibold">方眼</button>
-                <button type="button" data-template="paper-dotted" class="template-option px-3 py-2.5 rounded-xl border border-slate-200 hover:border-blue-500 font-semibold">ドット方眼</button>
-                <button type="button" data-template="paper-dark" class="template-option px-3 py-2.5 rounded-xl border border-slate-200 hover:border-blue-500 font-semibold">ダーク方眼</button>
+                <button type="button" data-template="paper-blank"
+                    class="template-option px-3 py-2.5 rounded-xl border border-slate-200 hover:border-blue-500 font-semibold">無地</button>
+                <button type="button" data-template="paper-lined"
+                    class="template-option px-3 py-2.5 rounded-xl border border-slate-200 hover:border-blue-500 font-semibold">横罫線</button>
+                <button type="button" data-template="paper-grid"
+                    class="template-option px-3 py-2.5 rounded-xl border border-slate-200 hover:border-blue-500 font-semibold">方眼</button>
+                <button type="button" data-template="paper-dotted"
+                    class="template-option px-3 py-2.5 rounded-xl border border-slate-200 hover:border-blue-500 font-semibold">ドット方眼</button>
+                <button type="button" data-template="paper-dark"
+                    class="template-option px-3 py-2.5 rounded-xl border border-slate-200 hover:border-blue-500 font-semibold">ダーク方眼</button>
             </div>
         </div>
     </div>
 
     <!-- インポート方法選択モーダル -->
-    <div id="import-choice-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs items-center justify-center p-4 z-50">
+    <div id="import-choice-modal"
+        class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs items-center justify-center p-4 z-50">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-5">
             <h3 class="font-bold text-base text-slate-800 mb-2">取り込み方法を選択</h3>
             <p class="text-xs text-slate-500 mb-4">選択したPDF・画像をどのように配置しますか？</p>
             <div class="space-y-2.5">
-                <button type="button" id="btn-import-as-object" class="w-full p-3 rounded-xl border border-blue-200 bg-blue-50/60 hover:bg-blue-100/70 text-left transition">
-                    <div class="font-bold text-xs text-blue-800"><i class="fa-regular fa-image mr-1.5"></i>画像として現在のページに貼り付け</div>
+                <button type="button" id="btn-import-as-object"
+                    class="w-full p-3 rounded-xl border border-blue-200 bg-blue-50/60 hover:bg-blue-100/70 text-left transition">
+                    <div class="font-bold text-xs text-blue-800"><i
+                            class="fa-regular fa-image mr-1.5"></i>画像として現在のページに貼り付け</div>
                     <div class="text-[11px] text-blue-600 mt-0.5">ドラッグで移動・四隅でサイズ変更できます</div>
                 </button>
-                <button type="button" id="btn-import-as-page" class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left transition">
-                    <div class="font-bold text-xs text-slate-800"><i class="fa-regular fa-file-lines mr-1.5"></i>新しいページ全体に背景として追加</div>
+                <button type="button" id="btn-import-as-page"
+                    class="w-full p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left transition">
+                    <div class="font-bold text-xs text-slate-800"><i
+                            class="fa-regular fa-file-lines mr-1.5"></i>新しいページ全体に背景として追加</div>
                     <div class="text-[11px] text-slate-500 mt-0.5">複数ページPDFの全展開に最適です</div>
                 </button>
             </div>
-            <button type="button" id="btn-cancel-import-choice" class="mt-4 w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold">キャンセル</button>
+            <button type="button" id="btn-cancel-import-choice"
+                class="mt-4 w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold">キャンセル</button>
         </div>
     </div>
 
     <!-- ページクリア確認モーダル -->
-    <div id="confirm-clear-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs items-center justify-center p-4 z-50">
+    <div id="confirm-clear-modal"
+        class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs items-center justify-center p-4 z-50">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-5">
             <h3 class="font-bold text-base text-slate-800 mb-2">ページの内容をクリアしますか？</h3>
             <p class="text-xs text-slate-500 mb-4">このページの手書き・付箋・図形・画像がすべて消去されます。</p>
             <div class="flex justify-end space-x-2">
-                <button type="button" id="btn-cancel-clear" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">キャンセル</button>
-                <button type="button" id="btn-confirm-clear" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold">クリアする</button>
+                <button type="button" id="btn-cancel-clear"
+                    class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">キャンセル</button>
+                <button type="button" id="btn-confirm-clear"
+                    class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-semibold">クリアする</button>
             </div>
         </div>
     </div>
 
     <!-- フォルダ移動モーダル -->
-    <div id="move-notebook-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs items-center justify-center p-4 z-50">
+    <div id="move-notebook-modal"
+        class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs items-center justify-center p-4 z-50">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm p-5">
             <h3 class="font-bold text-base text-slate-800 mb-3">移動先のフォルダを選択</h3>
             <div id="move-folder-list" class="space-y-1.5 max-h-60 overflow-y-auto mb-4"></div>
-            <button type="button" id="btn-cancel-move" class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">キャンセル</button>
+            <button type="button" id="btn-cancel-move"
+                class="w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">キャンセル</button>
         </div>
     </div>
 
     <!-- 読み込み中オーバーレイ＆トースト通知 -->
-    <div id="loading-overlay" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs items-center justify-center z-50">
+    <div id="loading-overlay"
+        class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs items-center justify-center z-50">
         <div class="bg-white rounded-2xl px-6 py-4 shadow-xl flex items-center space-x-3">
             <i class="fa-solid fa-spinner fa-spin text-blue-600 text-lg"></i>
             <span id="loading-text" class="text-xs font-bold text-slate-700">読み込み中...</span>
         </div>
     </div>
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900/90 text-white px-4 py-2 rounded-full text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
+    <div id="toast"
+        class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900/90 text-white px-4 py-2 rounded-full text-xs font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 z-50">
+    </div>
 
     <script>
         if (window.pdfjsLib) {
@@ -809,10 +1091,10 @@
 
         const DPI_SCALE = 2;
         const PAGE_SIZE_PRESETS = {
-            a4:           { label: 'A4 縦', width: 794, height: 1123, infinite: false },
+            a4: { label: 'A4 縦', width: 794, height: 1123, infinite: false },
             a4_landscape: { label: 'A4 横', width: 1123, height: 794, infinite: false },
-            b5:           { label: 'B5', width: 693, height: 980, infinite: false },
-            whiteboard:   { label: 'ホワイトボード (∞)', width: 1600, height: 1200, infinite: true }
+            b5: { label: 'B5', width: 693, height: 980, infinite: false },
+            whiteboard: { label: 'ホワイトボード (∞)', width: 1600, height: 1200, infinite: true }
         };
 
         // 画像に合わせたプリセットカラー（淡いパステル → ビビッド → ダーク → モノクロ）
@@ -825,16 +1107,16 @@
 
         // カスタムタブ用の13列×10行カラーマトリクス生成
         const COLOR_MATRIX_ROWS = [
-            ['#000000','#3b0000','#4a1d00','#4a3b00','#263a00','#003800','#003838','#00264a','#00004a','#26004a','#4a0038','#4a001d','#3b000a'],
-            ['#1c1c1e','#6b0000','#7a3300','#7a6300','#406300','#006100','#006161','#00407a','#00007a','#40007a','#7a0061','#7a0033','#6b0014'],
-            ['#3a3a3c','#a30000','#b34a00','#b39100','#5e9100','#008f00','#008f8f','#005eb3','#0000b3','#5e00b3','#b3008f','#b3004a','#a3001e'],
-            ['#545458','#d90000','#e66000','#e6ba00','#7aba00','#00bd00','#00bdbd','#007ae6','#0000e6','#7a00e6','#e600bd','#e60060','#d90026'],
-            ['#7c7c80','#ff0000','#ff7700','#ffe000','#99e600','#00eb00','#00ebeb','#0099ff','#0000ff','#9900ff','#ff00eb','#ff0077','#ff0033'],
-            ['#a8a6a1','#ff4d4d','#ff994d','#ffea4d','#b8f04d','#4dff4d','#4dffff','#4db8ff','#4d4dff','#b84dff','#ff4df0','#ff4d99','#ff4d6b'],
-            ['#c7c7cc','#ff8080','#ffb880','#fff080','#d1f580','#80ff80','#80ffff','#80ccff','#8080ff','#cc80ff','#ff80f5','#ff80b8','#ff8099'],
-            ['#e5e5ea','#ffb3b3','#ffd6b3','#fff5b3','#e6fab3','#b3ffb3','#b3ffff','#b3e0ff','#b3b3ff','#e0b3ff','#ffb3fa','#ffb3d6','#ffb3c6'],
-            ['#f2f2f7','#ffd9d9','#ffe8d9','#fffad9','#f2fcd9','#d9ffd9','#d9ffff','#d9efff','#d9d9ff','#efd9ff','#ffd9fc','#ffd9e8','#ffd9e0'],
-            ['#ffffff','#fff0f0','#fff5f0','#fffdf0','#f9fff0','#f0fff0','#f0ffff','#f0f8ff','#f0f0ff','#f8f0ff','#fff0fe','#fff0f5','#fff0f2']
+            ['#000000', '#3b0000', '#4a1d00', '#4a3b00', '#263a00', '#003800', '#003838', '#00264a', '#00004a', '#26004a', '#4a0038', '#4a001d', '#3b000a'],
+            ['#1c1c1e', '#6b0000', '#7a3300', '#7a6300', '#406300', '#006100', '#006161', '#00407a', '#00007a', '#40007a', '#7a0061', '#7a0033', '#6b0014'],
+            ['#3a3a3c', '#a30000', '#b34a00', '#b39100', '#5e9100', '#008f00', '#008f8f', '#005eb3', '#0000b3', '#5e00b3', '#b3008f', '#b3004a', '#a3001e'],
+            ['#545458', '#d90000', '#e66000', '#e6ba00', '#7aba00', '#00bd00', '#00bdbd', '#007ae6', '#0000e6', '#7a00e6', '#e600bd', '#e60060', '#d90026'],
+            ['#7c7c80', '#ff0000', '#ff7700', '#ffe000', '#99e600', '#00eb00', '#00ebeb', '#0099ff', '#0000ff', '#9900ff', '#ff00eb', '#ff0077', '#ff0033'],
+            ['#a8a6a1', '#ff4d4d', '#ff994d', '#ffea4d', '#b8f04d', '#4dff4d', '#4dffff', '#4db8ff', '#4d4dff', '#b84dff', '#ff4df0', '#ff4d99', '#ff4d6b'],
+            ['#c7c7cc', '#ff8080', '#ffb880', '#fff080', '#d1f580', '#80ff80', '#80ffff', '#80ccff', '#8080ff', '#cc80ff', '#ff80f5', '#ff80b8', '#ff8099'],
+            ['#e5e5ea', '#ffb3b3', '#ffd6b3', '#fff5b3', '#e6fab3', '#b3ffb3', '#b3ffff', '#b3e0ff', '#b3b3ff', '#e0b3ff', '#ffb3fa', '#ffb3d6', '#ffb3c6'],
+            ['#f2f2f7', '#ffd9d9', '#ffe8d9', '#fffad9', '#f2fcd9', '#d9ffd9', '#d9ffff', '#d9efff', '#d9d9ff', '#efd9ff', '#ffd9fc', '#ffd9e8', '#ffd9e0'],
+            ['#ffffff', '#fff0f0', '#fff5f0', '#fffdf0', '#f9fff0', '#f0fff0', '#f0ffff', '#f0f8ff', '#f0f0ff', '#f8f0ff', '#fff0fe', '#fff0f5', '#fff0f2']
         ];
 
         const state = {
@@ -1885,7 +2167,7 @@
                 if (window.EyeDropper) {
                     new EyeDropper().open().then(res => {
                         applyColorFromPopover(res.sRGBHex);
-                    }).catch(() => {});
+                    }).catch(() => { });
                 } else {
                     document.getElementById('color-picker-native')?.click();
                 }
@@ -2416,6 +2698,11 @@
 
             // キャンバス・ポインターイベント登録
             let lastTouchEventTime = 0;
+            // 二本指ダブルタップ（Undo）判定用
+            let twoFingerTapStartTime = 0;
+            let twoFingerMoved = false;
+            let lastTwoFingerTapTime = 0;
+            let twoFingerStartCenters = null;
             const toPseudoPointerEvent = (e, touch, isEnd = false) => ({
                 pointerId: touch ? touch.identifier : 1,
                 pointerType: (touch && touch.touchType === 'stylus') ? 'pen' : 'touch',
@@ -2433,6 +2720,14 @@
                 }
                 lastTouchEventTime = Date.now();
                 e.preventDefault();
+                if (e.touches.length === 2) {
+                    twoFingerTapStartTime = Date.now();
+                    twoFingerMoved = false;
+                    twoFingerStartCenters = [
+                        { x: e.touches[0].clientX, y: e.touches[0].clientY },
+                        { x: e.touches[1].clientX, y: e.touches[1].clientY }
+                    ];
+                }
                 for (let i = 0; i < e.changedTouches.length; i++) {
                     handlePointerDown(toPseudoPointerEvent(e, e.changedTouches[i]));
                 }
@@ -2442,6 +2737,11 @@
                 if (e.target.closest('button, input, textarea, label')) return;
                 if (!state.isDrawing && !state.lastPanPoint && state.activePointers.size < 2 && !state.isDraggingLasso) return;
                 lastTouchEventTime = Date.now();
+                if (e.touches.length === 2 && twoFingerStartCenters && !twoFingerMoved) {
+                    const d0 = Math.hypot(e.touches[0].clientX - twoFingerStartCenters[0].x, e.touches[0].clientY - twoFingerStartCenters[0].y);
+                    const d1 = Math.hypot(e.touches[1].clientX - twoFingerStartCenters[1].x, e.touches[1].clientY - twoFingerStartCenters[1].y);
+                    if (d0 > 18 || d1 > 18) twoFingerMoved = true;
+                }
                 e.preventDefault();
                 for (let i = 0; i < e.changedTouches.length; i++) {
                     handlePointerMove(toPseudoPointerEvent(e, e.changedTouches[i]));
@@ -2450,6 +2750,23 @@
 
             const onTouchEndOrCancel = (e) => {
                 lastTouchEventTime = Date.now();
+                if (twoFingerTapStartTime > 0 && e.touches.length === 0) {
+                    const duration = Date.now() - twoFingerTapStartTime;
+                    if (!twoFingerMoved && duration < 300) {
+                        const now = Date.now();
+                        if (now - lastTwoFingerTapTime < 400) {
+                            lastTwoFingerTapTime = 0;
+                            if (!state.readOnlyMode) {
+                                undo();
+                                showToast('元に戻しました');
+                            }
+                        } else {
+                            lastTwoFingerTapTime = now;
+                        }
+                    }
+                    twoFingerTapStartTime = 0;
+                    twoFingerStartCenters = null;
+                }
                 for (let i = 0; i < e.changedTouches.length; i++) {
                     handlePointerUp(toPseudoPointerEvent(e, e.changedTouches[i], true));
                 }
@@ -2791,21 +3108,21 @@
 
         function getAnchorPointOnBox(box, side) {
             switch (side) {
-                case 'top':    return { x: box.x + box.width / 2, y: box.y };
+                case 'top': return { x: box.x + box.width / 2, y: box.y };
                 case 'bottom': return { x: box.x + box.width / 2, y: box.y + box.height };
-                case 'left':   return { x: box.x, y: box.y + box.height / 2 };
-                case 'right':  return { x: box.x + box.width, y: box.y + box.height / 2 };
-                default:       return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+                case 'left': return { x: box.x, y: box.y + box.height / 2 };
+                case 'right': return { x: box.x + box.width, y: box.y + box.height / 2 };
+                default: return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
             }
         }
 
         function getSideNormal(side) {
             switch (side) {
-                case 'top':    return { x: 0, y: -1 };
+                case 'top': return { x: 0, y: -1 };
                 case 'bottom': return { x: 0, y: 1 };
-                case 'left':   return { x: -1, y: 0 };
-                case 'right':  return { x: 1, y: 0 };
-                default:       return { x: 0, y: 0 };
+                case 'left': return { x: -1, y: 0 };
+                case 'right': return { x: 1, y: 0 };
+                default: return { x: 0, y: 0 };
             }
         }
 
@@ -2822,8 +3139,8 @@
             let pts;
             if (startH && endH) {
                 const forwardX = (sSide === 'right' && p1.x >= p0.x + margin * 2) ||
-                                 (sSide === 'left' && p1.x <= p0.x - margin * 2) ||
-                                 (!sSide && !eSide);
+                    (sSide === 'left' && p1.x <= p0.x - margin * 2) ||
+                    (!sSide && !eSide);
                 if (forwardX && sSide !== eSide) {
                     const midX = (q0.x + q1.x) / 2;
                     pts = [p0, { x: midX, y: p0.y }, { x: midX, y: p1.y }, p1];
@@ -2835,8 +3152,8 @@
                 }
             } else if (!startH && !endH) {
                 const forwardY = (sSide === 'bottom' && p1.y >= p0.y + margin * 2) ||
-                                 (sSide === 'top' && p1.y <= p0.y - margin * 2) ||
-                                 (!sSide && !eSide);
+                    (sSide === 'top' && p1.y <= p0.y - margin * 2) ||
+                    (!sSide && !eSide);
                 if (forwardY && sSide !== eSide) {
                     const midY = (q0.y + q1.y) / 2;
                     pts = [p0, { x: p0.x, y: midY }, { x: p1.x, y: midY }, p1];
@@ -2848,7 +3165,7 @@
                 }
             } else if (startH && !endH) {
                 const canDirectL = ((sSide === 'right' && p1.x >= q0.x) || (sSide === 'left' && p1.x <= q0.x) || !sSide) &&
-                                   ((eSide === 'top' && p0.y <= q1.y) || (eSide === 'bottom' && p0.y >= q1.y) || !eSide);
+                    ((eSide === 'top' && p0.y <= q1.y) || (eSide === 'bottom' && p0.y >= q1.y) || !eSide);
                 if (canDirectL) {
                     pts = [p0, { x: p1.x, y: p0.y }, p1];
                 } else {
@@ -2856,7 +3173,7 @@
                 }
             } else {
                 const canDirectL = ((sSide === 'bottom' && p1.y >= q0.y) || (sSide === 'top' && p1.y <= q0.y) || !sSide) &&
-                                   ((eSide === 'left' && p0.x <= q1.x) || (eSide === 'right' && p0.x >= q1.x) || !eSide);
+                    ((eSide === 'left' && p0.x <= q1.x) || (eSide === 'right' && p0.x >= q1.x) || !eSide);
                 if (canDirectL) {
                     pts = [p0, { x: p0.x, y: p1.y }, p1];
                 } else {
@@ -3043,6 +3360,7 @@
                 box.style.touchAction = 'none';
                 box.style.pointerEvents = isPenWriting ? 'none' : 'auto';
                 box.innerHTML = buildShapeSvg(sh);
+                appendGroupedStrokesCanvas(box, sh, page);
 
                 box.addEventListener('pointerdown', (e) => {
                     e.stopPropagation();
@@ -3114,6 +3432,7 @@
                         box.style.left = `${sh.x}px`;
                         box.style.top = `${sh.y}px`;
                         if (moved) {
+                            moveGroupedStrokes(page, sh.id, sh.x - ox, sh.y - oy);
                             if (hasConnectedArrows) {
                                 updateConnectedArrows(page);
                             }
@@ -3247,6 +3566,7 @@
                 imgEl.src = imgObj.src;
                 imgEl.className = 'w-full h-full object-contain pointer-events-none';
                 box.appendChild(imgEl);
+                appendGroupedStrokesCanvas(box, imgObj, page);
 
                 box.addEventListener('pointerdown', (e) => {
                     e.stopPropagation();
@@ -3285,6 +3605,7 @@
                         box.style.left = `${imgObj.x}px`;
                         box.style.top = `${imgObj.y}px`;
                         if (moved) {
+                            moveGroupedStrokes(page, imgObj.id, imgObj.x - ox, imgObj.y - oy);
                             if (!page.historyUndo) page.historyUndo = [];
                             page.historyUndo.push(preDragSnapshot);
                             page.historyRedo = [];
@@ -3306,6 +3627,7 @@
                         e.stopPropagation();
                         pushHistorySnapshot(page);
                         page.images = page.images.filter(i => i.id !== imgObj.id);
+                        page.strokes = (page.strokes || []).filter(st => st.stickyId !== imgObj.id);
                         state.selectedImageId = null;
                         renderImageObjects();
                         updateUI();
@@ -3355,11 +3677,11 @@
 
             const STICKY_COLOR_STYLES = {
                 yellow: 'bg-amber-100 border border-amber-300 shadow-md rounded-xl',
-                pink:   'bg-rose-100 border border-rose-300 shadow-md rounded-xl',
-                blue:   'bg-sky-100 border border-sky-300 shadow-md rounded-xl',
-                green:  'bg-emerald-100 border border-emerald-300 shadow-md rounded-xl',
+                pink: 'bg-rose-100 border border-rose-300 shadow-md rounded-xl',
+                blue: 'bg-sky-100 border border-sky-300 shadow-md rounded-xl',
+                green: 'bg-emerald-100 border border-emerald-300 shadow-md rounded-xl',
                 purple: 'bg-purple-100 border border-purple-300 shadow-md rounded-xl',
-                white:  'bg-white border border-slate-300 shadow-md rounded-xl'
+                white: 'bg-white border border-slate-300 shadow-md rounded-xl'
             };
 
             (page.stickies || []).forEach(sticky => {
@@ -3696,6 +4018,72 @@
             }
         }
 
+        function findTopmostDrawableTarget(page, pos) {
+            if (!page || !pos) return null;
+
+            // 1. 付箋（最前面）
+            const hitSticky = (page.stickies || []).slice().reverse().find(s =>
+                s.type !== 'textbox' &&
+                pos.x >= s.x && pos.x <= s.x + s.width &&
+                pos.y >= s.y && pos.y <= s.y + s.height
+            );
+            if (hitSticky) return hitSticky;
+
+            // 2. 画像
+            const hitImage = (page.images || []).slice().reverse().find(img =>
+                pos.x >= img.x && pos.x <= img.x + img.width &&
+                pos.y >= img.y && pos.y <= img.y + img.height
+            );
+            if (hitImage) return hitImage;
+
+            // 3. シェイプ（直線・矢印以外）
+            const hitShape = (page.shapes || []).slice().reverse().find(sh =>
+                sh.kind !== 'freehand' && sh.kind !== 'elbow' && sh.kind !== 'curved' &&
+                pos.x >= sh.x && pos.x <= sh.x + sh.width &&
+                pos.y >= sh.y && pos.y <= sh.y + sh.height
+            );
+            if (hitShape) return hitShape;
+
+            return null;
+        }
+
+        function appendGroupedStrokesCanvas(containerEl, obj, page) {
+            const groupStrokes = (page.strokes || []).filter(st => st.stickyId === obj.id);
+            if (groupStrokes.length === 0) return;
+
+            const groupCanvas = document.createElement('canvas');
+            groupCanvas.width = Math.max(1, Math.round(obj.width * DPI_SCALE));
+            groupCanvas.height = Math.max(1, Math.round(obj.height * DPI_SCALE));
+            groupCanvas.className = 'absolute inset-0 w-full h-full pointer-events-none';
+            groupCanvas.style.zIndex = '20';
+
+            const gCtx = groupCanvas.getContext('2d');
+            groupStrokes.forEach(st => {
+                const localStroke = {
+                    ...st,
+                    points: (st.points || []).map(p => ({
+                        x: p.x - obj.x,
+                        y: p.y - obj.y,
+                        pressure: p.pressure
+                    }))
+                };
+                drawStroke(gCtx, localStroke);
+            });
+            containerEl.appendChild(groupCanvas);
+        }
+
+        function moveGroupedStrokes(page, objId, dx, dy) {
+            if (!dx && !dy) return;
+            (page.strokes || []).forEach(st => {
+                if (st.stickyId === objId) {
+                    (st.points || []).forEach(p => {
+                        p.x += dx;
+                        p.y += dy;
+                    });
+                }
+            });
+        }
+
         function handlePointerDown(e) {
             if (e.pointerType === 'touch') {
                 state.activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -3752,11 +4140,7 @@
             const pos = getPaperCoordinates(e.clientX, e.clientY);
             const page = state.pages[state.currentPageIndex];
 
-            const hitSticky = (page?.stickies || []).slice().reverse().find(s =>
-                s.type !== 'textbox' &&
-                pos.x >= s.x && pos.x <= s.x + s.width &&
-                pos.y >= s.y && pos.y <= s.y + s.height
-            );
+            const hitSticky = findTopmostDrawableTarget(page, pos);
 
             if (state.selectedImageId || state.selectedStickyId || state.selectedShapeId) {
                 state.selectedImageId = null;
@@ -4243,6 +4627,7 @@
 
                     if (finishedStroke.stickyId) {
                         renderImageObjects();
+                        renderShapeObjects();
                     } else {
                         drawStroke(committedCtx, finishedStroke);
                     }
@@ -4252,6 +4637,88 @@
                 }
                 state.currentStroke = null;
             }
+        }
+
+        function scheduleCommittedRedraw() {
+            if (state._redrawRafId) return;
+            state._redrawRafId = requestAnimationFrame(() => {
+                state._redrawRafId = null;
+                redrawCommittedCanvas();
+            });
+        }
+
+        function distToSegment(p, a, b) {
+            const dx = b.x - a.x;
+            const dy = b.y - a.y;
+            const lenSq = dx * dx + dy * dy;
+            if (lenSq === 0) return Math.hypot(p.x - a.x, p.y - a.y);
+            let t = ((p.x - a.x) * dx + (p.y - a.y) * dy) / lenSq;
+            t = Math.max(0, Math.min(1, t));
+            return Math.hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy));
+        }
+
+        function splitStrokeByEraserCircle(st, center, radius) {
+            const pts = st.points || [];
+            if (pts.length === 0) return { hit: false, segments: [] };
+
+            // 1点のみのストローク判定
+            if (pts.length === 1) {
+                const hit = Math.hypot(pts[0].x - center.x, pts[0].y - center.y) <= radius;
+                return { hit, segments: hit ? [] : [st] };
+            }
+
+            let hit = false;
+            const outSegments = [];
+            let currentSeg = [];
+
+            const pushSeg = () => {
+                if (currentSeg.length >= 2) {
+                    outSegments.push({
+                        ...st,
+                        id: 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                        points: currentSeg
+                    });
+                }
+                currentSeg = [];
+            };
+
+            // 線分を細かくサンプリングして消しゴム円の境界で正確に分割する
+            for (let i = 0; i < pts.length - 1; i++) {
+                const a = pts[i];
+                const b = pts[i + 1];
+                const segDist = distToSegment(center, a, b);
+
+                if (segDist > radius) {
+                    if (currentSeg.length === 0) currentSeg.push(a);
+                    currentSeg.push(b);
+                    continue;
+                }
+
+                // 交差している線分のみ細かく分割して消す
+                hit = true;
+                const distAB = Math.hypot(b.x - a.x, b.y - a.y);
+                const steps = Math.max(2, Math.ceil(distAB / 2));
+                for (let s = 0; s <= steps; s++) {
+                    const t = s / steps;
+                    const px = a.x + (b.x - a.x) * t;
+                    const py = a.y + (b.y - a.y) * t;
+                    const pr = (a.pressure || 0.5) + ((b.pressure || 0.5) - (a.pressure || 0.5)) * t;
+                    const inside = Math.hypot(px - center.x, py - center.y) <= radius;
+
+                    if (inside) {
+                        pushSeg();
+                    } else {
+                        // 連続する重複点を避けて追加
+                        const last = currentSeg[currentSeg.length - 1];
+                        if (!last || Math.hypot(px - last.x, py - last.y) > 0.8) {
+                            currentSeg.push({ x: px, y: py, pressure: pr });
+                        }
+                    }
+                }
+            }
+            pushSeg();
+
+            return { hit, segments: outSegments };
         }
 
         function eraseAtPoint(pos, deferHistory = false) {
@@ -4280,7 +4747,19 @@
                         kept.push(st);
                         return;
                     }
-                    const hit = (st.points || []).some(p => Math.hypot(p.x - pos.x, p.y - pos.y) <= eraserRadius + (st.size * 0.4));
+                    const pts = st.points || [];
+                    let hit = false;
+                    const r = eraserRadius + (st.size * 0.4);
+                    if (pts.length === 1) {
+                        hit = Math.hypot(pts[0].x - pos.x, pts[0].y - pos.y) <= r;
+                    } else {
+                        for (let i = 0; i < pts.length - 1; i++) {
+                            if (distToSegment(pos, pts[i], pts[i + 1]) <= r) {
+                                hit = true;
+                                break;
+                            }
+                        }
+                    }
                     if (hit) {
                         ensureHistory();
                         changed = true;
@@ -4290,8 +4769,12 @@
                 });
                 if (changed) {
                     page.strokes = kept;
-                    if (targetStickyId) renderImageObjects();
-                    else redrawCommittedCanvas();
+                    if (targetStickyId) {
+                        renderImageObjects();
+                        renderShapeObjects();
+                    } else {
+                        scheduleCommittedRedraw();
+                    }
                 }
                 return;
             }
@@ -4302,45 +4785,29 @@
                     newStrokes.push(st);
                     return;
                 }
-                const pts = st.points || [];
-                const hit = pts.some(p => Math.hypot(p.x - pos.x, p.y - pos.y) <= eraserRadius);
+                const { hit, segments } = splitStrokeByEraserCircle(st, pos, eraserRadius);
                 if (!hit) {
                     newStrokes.push(st);
                     return;
                 }
                 ensureHistory();
                 changed = true;
-
-                let currentSeg = [];
-                pts.forEach(p => {
-                    if (Math.hypot(p.x - pos.x, p.y - pos.y) <= eraserRadius) {
-                        if (currentSeg.length >= 2) {
-                            newStrokes.push({
-                                ...st,
-                                id: 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                                points: currentSeg
-                            });
-                        }
-                        currentSeg = [];
-                    } else {
-                        currentSeg.push(p);
-                    }
-                });
-                if (currentSeg.length >= 2) {
-                    newStrokes.push({
-                        ...st,
-                        id: 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                        points: currentSeg
-                    });
+                if (segments.length > 0) {
+                    newStrokes.push(...segments);
                 }
             });
 
             if (changed) {
                 page.strokes = newStrokes;
-                if (targetStickyId) renderImageObjects();
-                else redrawCommittedCanvas();
+                if (targetStickyId) {
+                    renderImageObjects();
+                    renderShapeObjects();
+                } else {
+                    scheduleCommittedRedraw();
+                }
             }
         }
+
 
         function drawEraserCursor(pos) {
             mainCtx.clearRect(0, 0, mainCanvas.width, mainCanvas.height);
@@ -4464,6 +4931,132 @@
             }, 220);
         }
 
+        function renderPageThumbnailCanvas(pg, canvas) {
+            if (!pg || !canvas) return;
+            const pw = pg.width || 794;
+            const ph = pg.height || 1123;
+            const thumbW = 240;
+            const thumbH = Math.round(thumbW * (ph / pw));
+            canvas.width = thumbW;
+            canvas.height = thumbH;
+
+            const ctx = canvas.getContext('2d');
+            const s = thumbW / pw;
+
+            const drawContents = (bgImgEl = null) => {
+                ctx.clearRect(0, 0, thumbW, thumbH);
+                // 用紙背景
+                ctx.fillStyle = pg.template === 'paper-dark' ? '#1e293b' : '#ffffff';
+                ctx.fillRect(0, 0, thumbW, thumbH);
+
+                // 背景画像 / PDF
+                if (bgImgEl) {
+                    ctx.drawImage(bgImgEl, 0, 0, thumbW, thumbH);
+                }
+
+                // 手書きストローク
+                ctx.save();
+                ctx.scale(s / DPI_SCALE, s / DPI_SCALE);
+                (pg.strokes || []).forEach(st => {
+                    drawStroke(ctx, st);
+                });
+                ctx.restore();
+
+                // 図形（簡易プレビュー）
+                ctx.save();
+                ctx.scale(s, s);
+                (pg.shapes || []).forEach(sh => {
+                    ctx.save();
+                    ctx.globalAlpha = sh.opacity ?? 1;
+                    ctx.strokeStyle = (!sh.stroke || sh.stroke === 'transparent') ? 'transparent' : sh.stroke;
+                    ctx.fillStyle = (!sh.fill || sh.fill === 'transparent') ? 'transparent' : sh.fill;
+                    ctx.lineWidth = Math.max(2, sh.strokeWidth || 2);
+
+                    if (sh.kind === 'freehand' || sh.kind === 'elbow' || sh.kind === 'curved') {
+                        const pts = (sh.kind === 'curved' && sh.curvePoints) ? sh.curvePoints : (sh.localPoints || []);
+                        if (pts.length >= 2) {
+                            ctx.beginPath();
+                            ctx.moveTo(sh.x + pts[0].x, sh.y + pts[0].y);
+                            for (let i = 1; i < pts.length; i++) {
+                                ctx.lineTo(sh.x + pts[i].x, sh.y + pts[i].y);
+                            }
+                            ctx.stroke();
+                        }
+                    } else if (sh.kind === 'diamond') {
+                        ctx.beginPath();
+                        ctx.moveTo(sh.x + sh.width / 2, sh.y);
+                        ctx.lineTo(sh.x + sh.width, sh.y + sh.height / 2);
+                        ctx.lineTo(sh.x + sh.width / 2, sh.y + sh.height);
+                        ctx.lineTo(sh.x, sh.y + sh.height / 2);
+                        ctx.closePath();
+                        if (ctx.fillStyle !== 'transparent') ctx.fill();
+                        if (ctx.strokeStyle !== 'transparent') ctx.stroke();
+                    } else {
+                        if (ctx.fillStyle !== 'transparent') ctx.fillRect(sh.x, sh.y, sh.width, sh.height);
+                        if (ctx.strokeStyle !== 'transparent') ctx.strokeRect(sh.x, sh.y, sh.width, sh.height);
+                    }
+                    ctx.restore();
+                });
+
+                // 付箋・テキストボックス
+                const stickyBgMap = {
+                    yellow: '#fef3c7', pink: '#ffe4e6', blue: '#e0f2fe',
+                    green: '#dcfce7', purple: '#f3e8ff', white: '#ffffff'
+                };
+                (pg.stickies || []).forEach(st => {
+                    if (st.type !== 'textbox') {
+                        ctx.fillStyle = stickyBgMap[st.color] || (/^#[0-9a-fA-F]{6}$/.test(st.color || '') ? st.color : '#fef3c7');
+                        ctx.fillRect(st.x, st.y, st.width, st.height);
+                    }
+                    if (st.text) {
+                        ctx.fillStyle = st.textColor || '#1e293b';
+                        ctx.font = `${st.fontWeight === 'bold' ? 'bold ' : ''}${st.fontSize || 14}px sans-serif`;
+                        ctx.textBaseline = 'top';
+                        const lines = String(st.text).split('\n').slice(0, 6);
+                        lines.forEach((line, i) => {
+                            ctx.fillText(line.slice(0, 20), st.x + 8, st.y + 8 + i * ((st.fontSize || 14) * 1.3));
+                        });
+                    }
+                });
+                ctx.restore();
+
+                // 貼り付け画像
+                (pg.images || []).forEach(imgObj => {
+                    if (!imgObj.src) return;
+                    const img = new Image();
+                    img.onload = () => {
+                        ctx.drawImage(img, imgObj.x * s, imgObj.y * s, imgObj.width * s, imgObj.height * s);
+                    };
+                    img.src = imgObj.src;
+                });
+            };
+
+            if (pg.bgImage) {
+                const bgImg = new Image();
+                bgImg.onload = () => drawContents(bgImg);
+                bgImg.src = pg.bgImage;
+            } else {
+                drawContents(null);
+            }
+        }
+
+        function movePage(fromIdx, toIdx) {
+            if (fromIdx === toIdx) return;
+            if (fromIdx < 0 || fromIdx >= state.pages.length) return;
+            if (toIdx < 0 || toIdx >= state.pages.length) return;
+
+            const currentPageObj = state.pages[state.currentPageIndex];
+            const [moved] = state.pages.splice(fromIdx, 1);
+            state.pages.splice(toIdx, 0, moved);
+
+            // 表示中のページにインデックスを追従させる
+            state.currentPageIndex = state.pages.indexOf(currentPageObj);
+
+            renderPageListThumbnails();
+            updateUI();
+            saveToLocalStorage();
+        }
+
         function renderPageListThumbnails() {
             const grid = document.getElementById('page-list-grid');
             if (!grid) return;
@@ -4490,18 +5083,33 @@
             listWrap.className = 'grid grid-cols-2 gap-3';
             items.forEach(({ pg, idx }) => {
                 const isActive = idx === state.currentPageIndex;
-                const card = document.createElement('button');
-                card.type = 'button';
-                card.className = `text-left rounded-xl p-2 bg-white border transition hover:shadow-md ${isActive ? 'border-blue-500 ring-2 ring-blue-200' : 'border-slate-200'}`;
+                const card = document.createElement('div');
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                card.className = `text-left rounded-xl p-2 bg-white border transition hover:shadow-md cursor-pointer ${isActive ? 'border-blue-500 ring-2 ring-blue-200' : 'border-slate-200'}`;
                 card.innerHTML = `
-                    <div class="w-full aspect-[3/4] rounded-lg border border-slate-200 mb-1.5 overflow-hidden flex items-center justify-center ${pg.template === 'paper-dark' ? 'bg-slate-800 text-slate-300' : 'bg-slate-50 text-slate-400'}">
-                        <span class="text-xs font-bold">P.${idx + 1}</span>
-                    </div>
-                    <div class="flex items-center justify-between text-[11px]">
-                        <span class="font-bold ${isActive ? 'text-blue-600' : 'text-slate-700'}">ページ ${idx + 1}</span>
-                        <span class="text-slate-400">${formatDate(pg.updatedAt)}</span>
-                    </div>
-                `;
+            <div class="w-full aspect-[3/4] rounded-lg border border-slate-200 mb-1.5 overflow-hidden flex items-center justify-center ${pg.template === 'paper-dark' ? 'bg-slate-800' : 'bg-white'}">
+                <canvas class="w-full h-full object-contain"></canvas>
+            </div>
+            <div class="flex items-center justify-between text-[11px]">
+                <span class="font-bold ${isActive ? 'text-blue-600' : 'text-slate-700'}">ページ ${idx + 1}</span>
+                <span class="text-slate-400">${formatDate(pg.updatedAt)}</span>
+            </div>
+            ${isOrder && state.pages.length > 1 ? `
+            <div class="flex items-center justify-between gap-1 mt-1.5 pt-1 border-t border-slate-100">
+                <button type="button" data-move="prev" ${idx === 0 ? 'disabled' : ''} class="flex-1 py-0.5 rounded bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-slate-600 text-[10px] font-bold flex items-center justify-center transition" title="前のページへ移動">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <button type="button" data-move="next" ${idx === state.pages.length - 1 ? 'disabled' : ''} class="flex-1 py-0.5 rounded bg-slate-100 hover:bg-slate-200 disabled:opacity-30 text-slate-600 text-[10px] font-bold flex items-center justify-center transition" title="次のページへ移動">
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>` : ''}
+        `;
+
+                const thumbCanvas = card.querySelector('canvas');
+                renderPageThumbnailCanvas(pg, thumbCanvas);
+
+                // ページ選択
                 card.addEventListener('click', () => {
                     state.currentPageIndex = idx;
                     state.selectedImageId = null;
@@ -4509,6 +5117,51 @@
                     updateUI();
                     closePageListDrawer();
                 });
+
+                // 並べ替え（「ページ順」表示時のみ有効）
+                if (isOrder) {
+                    card.draggable = true;
+                    card.addEventListener('dragstart', (e) => {
+                        e.dataTransfer.setData('text/plain', String(idx));
+                        e.dataTransfer.effectAllowed = 'move';
+                        card.classList.add('opacity-50');
+                    });
+                    card.addEventListener('dragend', () => {
+                        card.classList.remove('opacity-50');
+                    });
+                    card.addEventListener('dragover', (e) => {
+                        e.preventDefault();
+                        e.dataTransfer.dropEffect = 'move';
+                        card.classList.add('ring-2', 'ring-sky-400');
+                    });
+                    card.addEventListener('dragleave', () => {
+                        card.classList.remove('ring-2', 'ring-sky-400');
+                    });
+                    card.addEventListener('drop', (e) => {
+                        e.preventDefault();
+                        card.classList.remove('ring-2', 'ring-sky-400');
+                        const fromIdx = parseInt(e.dataTransfer.getData('text/plain'), 10);
+                        if (!Number.isNaN(fromIdx)) {
+                            movePage(fromIdx, idx);
+                        }
+                    });
+
+                    const btnPrev = card.querySelector('[data-move="prev"]');
+                    const btnNext = card.querySelector('[data-move="next"]');
+                    if (btnPrev) {
+                        btnPrev.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            movePage(idx, idx - 1);
+                        });
+                    }
+                    if (btnNext) {
+                        btnNext.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            movePage(idx, idx + 1);
+                        });
+                    }
+                }
+
                 listWrap.appendChild(card);
             });
             grid.appendChild(listWrap);
@@ -4919,7 +5572,218 @@
             if (layer) layer.innerHTML = '';
         }
 
+        function undo() {
+            const page = state.pages[state.currentPageIndex];
+            if (!page || !page.historyUndo || page.historyUndo.length === 0) return;
+            if (!page.historyRedo) page.historyRedo = [];
+
+            const entry = page.historyUndo.pop();
+            if (entry && entry.type === 'add_stroke' && entry.stroke) {
+                page.historyRedo.push({ type: 'add_stroke', stroke: entry.stroke });
+                page.strokes = (page.strokes || []).filter(s => s.id !== entry.stroke.id);
+            } else {
+                page.historyRedo.push(JSON.parse(JSON.stringify({
+                    strokes: page.strokes || [],
+                    shapes: page.shapes || [],
+                    stickies: page.stickies || [],
+                    images: page.images || []
+                })));
+                page.strokes = entry.strokes || [];
+                page.shapes = entry.shapes || [];
+                page.stickies = entry.stickies || [];
+                page.images = entry.images || [];
+            }
+
+            state.selectedImageId = null;
+            state.selectedStickyId = null;
+            state.editingStickyTextId = null;
+            state.selectedShapeId = null;
+            clearLassoSelection();
+            redrawCommittedCanvas();
+            renderShapeObjects();
+            renderImageObjects();
+            updateUI();
+            saveToLocalStorage();
+        }
+
+        function redo() {
+            const page = state.pages[state.currentPageIndex];
+            if (!page || !page.historyRedo || page.historyRedo.length === 0) return;
+            if (!page.historyUndo) page.historyUndo = [];
+
+            const entry = page.historyRedo.pop();
+            if (entry && entry.type === 'add_stroke' && entry.stroke) {
+                page.historyUndo.push({ type: 'add_stroke', stroke: entry.stroke });
+                if (!page.strokes) page.strokes = [];
+                page.strokes.push(entry.stroke);
+            } else {
+                page.historyUndo.push(JSON.parse(JSON.stringify({
+                    strokes: page.strokes || [],
+                    shapes: page.shapes || [],
+                    stickies: page.stickies || [],
+                    images: page.images || []
+                })));
+                page.strokes = entry.strokes || [];
+                page.shapes = entry.shapes || [];
+                page.stickies = entry.stickies || [];
+                page.images = entry.images || [];
+            }
+
+            state.selectedImageId = null;
+            state.selectedStickyId = null;
+            state.editingStickyTextId = null;
+            state.selectedShapeId = null;
+            clearLassoSelection();
+            redrawCommittedCanvas();
+            renderShapeObjects();
+            renderImageObjects();
+            updateUI();
+            saveToLocalStorage();
+        }
+
+        async function handleFileImport(file, mode) {
+            if (!file) return;
+            const overlay = document.getElementById('loading-overlay');
+            const loadingText = document.getElementById('loading-text');
+            const showLoading = (msg) => {
+                if (loadingText) loadingText.textContent = msg;
+                if (overlay) {
+                    overlay.classList.remove('hidden');
+                    overlay.classList.add('flex');
+                }
+            };
+            const hideLoading = () => {
+                if (overlay) {
+                    overlay.classList.add('hidden');
+                    overlay.classList.remove('flex');
+                }
+            };
+
+            try {
+                const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+                const pageImages = [];
+
+                if (isPdf) {
+                    if (!window.pdfjsLib) {
+                        showToast('PDF読み込みライブラリが利用できません');
+                        return;
+                    }
+                    showLoading('PDFを読み込み中...');
+                    const buf = await file.arrayBuffer();
+                    const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+                    for (let i = 1; i <= pdf.numPages; i++) {
+                        showLoading(`PDFを変換中 (${i} / ${pdf.numPages})`);
+                        const pdfPage = await pdf.getPage(i);
+                        const viewport = pdfPage.getViewport({ scale: 1.5 });
+                        const canvas = document.createElement('canvas');
+                        canvas.width = viewport.width;
+                        canvas.height = viewport.height;
+                        await pdfPage.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+                        pageImages.push({
+                            src: canvas.toDataURL('image/png'),
+                            width: viewport.width,
+                            height: viewport.height
+                        });
+                    }
+                } else {
+                    showLoading('画像を読み込み中...');
+                    const dataUrl = await new Promise((resolve, reject) => {
+                        const reader = new FileReader();
+                        reader.onload = () => resolve(reader.result);
+                        reader.onerror = reject;
+                        reader.readAsDataURL(file);
+                    });
+                    const img = await new Promise((resolve, reject) => {
+                        const i = new Image();
+                        i.onload = () => resolve(i);
+                        i.onerror = reject;
+                        i.src = dataUrl;
+                    });
+                    pageImages.push({
+                        src: dataUrl,
+                        width: img.naturalWidth || img.width,
+                        height: img.naturalHeight || img.height
+                    });
+                }
+
+                if (pageImages.length === 0) return;
+
+                if (mode === 'object') {
+                    const page = state.pages[state.currentPageIndex];
+                    if (!page) return;
+                    pushHistorySnapshot(page);
+                    if (!page.images) page.images = [];
+                    pageImages.forEach((item, idx) => {
+                        const maxW = Math.min(page.width * 0.6, item.width);
+                        const ratio = item.height / (item.width || 1);
+                        const w = Math.round(maxW);
+                        const h = Math.round(w * ratio);
+                        page.images.push({
+                            id: 'img_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 5),
+                            src: item.src,
+                            x: Math.round((page.width - w) / 2) + idx * 20,
+                            y: Math.round((page.height - h) / 2) + idx * 20,
+                            width: w,
+                            height: h
+                        });
+                    });
+                    setActiveTool('image');
+                    touchCurrentPage();
+                    renderImageObjects();
+                    updateUI();
+                    saveToLocalStorage();
+                    showToast(pageImages.length > 1 ? `${pageImages.length}枚の画像を貼り付けました` : '画像を貼り付けました');
+                } else if (mode === 'append_page') {
+                    const currPg = state.pages[state.currentPageIndex];
+                    const baseTemplate = currPg?.template || 'paper-blank';
+                    const basePreset = currPg?.sizePreset || 'a4';
+                    pageImages.forEach((item) => {
+                        const newPg = createEmptyPage(baseTemplate, basePreset);
+                        newPg.bgImage = item.src;
+                        state.pages.splice(state.currentPageIndex + 1, 0, newPg);
+                        state.currentPageIndex++;
+                    });
+                    state.selectedImageId = null;
+                    clearLassoSelection();
+                    fitPaperToScreen();
+                    renderCurrentPage();
+                    updateUI();
+                    saveToLocalStorage();
+                    showToast(`${pageImages.length}ページを追加しました`);
+                } else if (mode === 'new_notebook') {
+                    const title = file.name.replace(/\.[^.]+$/, '') || 'インポートしたノート';
+                    const newPages = pageImages.map((item) => {
+                        const pg = createEmptyPage('paper-blank', 'a4');
+                        pg.bgImage = item.src;
+                        return pg;
+                    });
+                    const newNb = {
+                        id: 'nb_' + Date.now(),
+                        title,
+                        folderId: state.currentFolderId,
+                        coverColor: 'bg-emerald-600',
+                        favorite: false,
+                        updatedAt: Date.now(),
+                        pages: newPages
+                    };
+                    state.notebooks.unshift(newNb);
+                    saveToLocalStorage();
+                    renderLibrary();
+                    openNotebook(newNb.id);
+                    showToast(`「${title}」を作成しました`);
+                }
+            } catch (err) {
+                console.error('インポートエラー:', err);
+                showToast('ファイルの読み込みに失敗しました');
+            } finally {
+                hideLoading();
+            }
+        }
+
+
+
         window.addEventListener('DOMContentLoaded', init);
     </script>
 </body>
+
 </html>
